@@ -1,82 +1,128 @@
-name: Build kgx binary
+name: Build (multi-arch)
 
 on:
   push:
-    branches: [ main ]
-    tags: [ 'v*' ]
+    branches: [ main, master ]
   pull_request:
-    branches: [ main ]
   workflow_dispatch:
-
-permissions:
-  contents: write
 
 jobs:
   build:
-    name: Build kgx
-    runs-on: ubuntu-24.04
+    name: Build ${{ matrix.arch }}
+    runs-on: ubuntu-22.04
+
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x86
+            triple: i686-linux-gnu
+            cpu_family: x86
+            cpu: i686
+            libdir: lib
+            pkgdir: /usr/i686-linux-gnu
+            builddir: build-x86
+          - arch: x86_64
+            triple: x86_64-linux-gnu
+            cpu_family: x86_64
+            cpu: x86_64
+            libdir: lib64
+            pkgdir: /usr/x86_64-linux-gnu
+            builddir: build-x86_64
+          - arch: arm
+            triple: armv7-linux-gnueabihf
+            cpu_family: arm
+            cpu: armv7hl
+            libdir: lib
+            pkgdir: /usr/arm-linux-gnueabihf
+            builddir: build-arm
+          - arch: aarch64
+            triple: aarch64-linux-gnu
+            cpu_family: aarch64
+            cpu: aarch64
+            libdir: lib64
+            pkgdir: /usr/aarch64-linux-gnu
+            builddir: build-aarch64
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-        with:
-          submodules: recursive
 
-      - name: Install dependencies
+      - name: Update apt (with sudo)
         run: |
-          apt-get update
-          apt-get install -y \
-            build-essential \
-            meson \
-            ninja-build \
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            clang llvm lld \
             pkg-config \
-            gettext \
-            libglib2.0-dev \
-            libgtk-4-dev \
-            libadwaita-1-dev \
-            libvte-2.91-gtk4-dev \
-            libpcre2-dev \
-            libgirepository1.0-dev \
-            gobject-introspection \
-            desktop-file-utils \
-            libappstream-dev
+            ninja-build \
+            gcc-i686-linux-gnu \
+            gcc-aarch64-linux-gnu \
+            gcc-arm-linux-gnueabihf
+          sudo rm -rf /var/lib/apt/lists/*
 
-      - name: Configure
-        run: meson setup build --prefix=/usr --buildtype=release -Dtests=false
-
-      - name: Compile
-        run: meson compile -C build
-
-      - name: Locate binary
-        id: findbin
+      - name: Install Meson
         run: |
-          BIN=$(find build -type f -executable \( -name 'kgx' -o -name 'console' -o -name 'mootcomb' \) | head -1)
-          if [ -z "$BIN" ]; then
-            echo "binary not found"
-            find build -type f -executable
-            exit 1
-          fi
-          echo "bin=$BIN" >> "$GITHUB_OUTPUT"
+          python3 -m pip install --user meson
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
-      - name: Prepare asset
+      - name: Show toolchain versions
+        run: |
+          clang --version
+          llvm-ar --version
+          meson --version
+          ninja --version
+
+      - name: Generate cross file
+        run: |
+          CROSS="$RUNNER_TEMP/cross-${{ matrix.arch }}.ini"
+          cat > "$CROSS" <<EOF
+          [binaries]
+          c = ['/usr/bin/clang', '-target', '${{ matrix.triple }}']
+          cpp = ['/usr/bin/clang++', '-target', '${{ matrix.triple }}']
+          ar = '/usr/bin/llvm-ar'
+          strip = '/usr/bin/llvm-strip'
+          pkg-config = '/usr/bin/pkg-config'
+
+          [built-in options]
+          prefix = '/usr'
+          libdir = '${{ matrix.libdir }}'
+          bindir = 'bin'
+
+          [properties]
+          pkg_config_libdir = '${{ matrix.pkgdir }}/lib/pkgconfig:${{ matrix.pkgdir }}/share/pkgconfig'
+
+          [host_machine]
+          system = 'linux'
+          cpu_family = '${{ matrix.cpu_family }}'
+          cpu = '${{ matrix.cpu }}'
+          endian = 'little'
+          EOF
+          echo "CROSS=$CROSS" >> "$GITHUB_ENV"
+
+      - name: Configure (Meson cross)
+        run: |
+          meson setup "${{ matrix.builddir }}" \
+            --cross-file "$CROSS" \
+            --buildtype=release
+
+      - name: Build
+        run: |
+          ninja -C "${{ matrix.builddir }}" -v
+
+      - name: Test (optional, only x86_64)
+        if: matrix.arch == 'x86_64'
+        run: |
+          meson test -C "${{ matrix.builddir }}" --print-errorlogs
+
+      - name: Package artifacts
         run: |
           mkdir -p dist
-          cp "${{ steps.findbin.outputs.bin }}" dist/kgx
-          chmod 0755 dist/kgx
+          DESTDIR="$PWD/dist/${{ matrix.arch }}" \
+            meson install -C "${{ matrix.builddir }}"
 
-      - name: Upload artifact
+      - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: kgx-binary
-          path: dist/kgx
-
-      - name: Create release
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          name: MootComb ${{ github.ref_name }}
-          tag_name: ${{ github.ref_name }}
-          generate_release_notes: true
-          files: dist/kgx
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          name: artifacts-${{ matrix.arch }}
+          path: dist/${{ matrix.arch }}/
+          if-no-files-found: error
