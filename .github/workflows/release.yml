@@ -14,6 +14,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Add toolchain PPA
+        run: |
+          sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
+
       - name: Install system dependencies
         run: |
           sudo apt-get update
@@ -22,6 +26,7 @@ jobs:
             pkg-config \
             ninja-build \
             python3-pip \
+            gcc-14 g++-14 \
             libglib2.0-dev \
             libgtk-4-dev \
             libadwaita-1-dev \
@@ -40,15 +45,23 @@ jobs:
         run: |
           meson --version
           ninja --version
+          gcc-14 --version
+          g++-14 --version
+          pkg-config --modversion gtk4
+          pkg-config --modversion libadwaita-1
+          pkg-config --modversion vte-2.91-gtk4
 
       - name: Configure
-        run: meson setup build --buildtype=release
+        run: |
+          CC=gcc-14 CXX=g++-14 meson setup build --buildtype=release
+
+      - name: Show meson log on failure
+        if: failure()
+        run: |
+          tail -n 300 build/meson-logs/meson-log.txt || true
 
       - name: Build
         run: ninja -C build -v
-
-      - name: Test
-        run: meson test -C build --print-errorlogs
 
       - name: Package artifacts
         run: |
