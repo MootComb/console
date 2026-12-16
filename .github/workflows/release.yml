@@ -1,4 +1,4 @@
-name: Build (multi-arch)
+name: Build (native x86_64)
 
 on:
   push:
@@ -8,194 +8,46 @@ on:
 
 jobs:
   build:
-    name: Build ${{ matrix.arch }}
     runs-on: ubuntu-24.04
-
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - arch: x86
-            deb_arch: i386
-            cc: i686-linux-gnu-gcc-14
-            cxx: i686-linux-gnu-g++-14
-            ar: i686-linux-gnu-ar
-            strip: i686-linux-gnu-strip
-            cpu_family: x86
-            cpu: i686
-            libdir: lib
-            pkgdir: /usr/i686-linux-gnu
-            builddir: build-x86
-          - arch: x86_64
-            deb_arch: amd64
-            cc: gcc-14
-            cxx: g++-14
-            ar: ar
-            strip: strip
-            cpu_family: x86_64
-            cpu: x86_64
-            libdir: lib64
-            pkgdir: /usr
-            builddir: build-x86_64
-          - arch: arm
-            deb_arch: armhf
-            cc: arm-linux-gnueabihf-gcc-14
-            cxx: arm-linux-gnueabihf-g++-14
-            ar: arm-linux-gnueabihf-ar
-            strip: arm-linux-gnueabihf-strip
-            cpu_family: arm
-            cpu: armv7hl
-            libdir: lib
-            pkgdir: /usr/arm-linux-gnueabihf
-            builddir: build-arm
-          - arch: aarch64
-            deb_arch: arm64
-            cc: aarch64-linux-gnu-gcc-14
-            cxx: aarch64-linux-gnu-g++-14
-            ar: aarch64-linux-gnu-ar
-            strip: aarch64-linux-gnu-strip
-            cpu_family: aarch64
-            cpu: aarch64
-            libdir: lib64
-            pkgdir: /usr/aarch64-linux-gnu
-            builddir: build-aarch64
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Enable multiarch
+      - name: Install dependencies
         run: |
-          sudo dpkg --add-architecture i386
-          sudo dpkg --add-architecture armhf
-          sudo dpkg --add-architecture arm64
-
-      - name: Configure apt sources per arch
-        run: |
-          sudo rm -f /etc/apt/sources.list.d/*.sources /etc/apt/sources.list.d/*.list
-          sudo tee /etc/apt/sources.list > /dev/null <<'EOF'
-          deb [arch=amd64,i386] http://archive.ubuntu.com/ubuntu noble main restricted universe multiverse
-          deb [arch=amd64,i386] http://archive.ubuntu.com/ubuntu noble-updates main restricted universe multiverse
-          deb [arch=amd64,i386] http://archive.ubuntu.com/ubuntu noble-backports main restricted universe multiverse
-          deb [arch=amd64,i386] http://security.ubuntu.com/ubuntu noble-security main restricted universe multiverse
-          deb [arch=armhf,arm64] http://ports.ubuntu.com/ubuntu-ports noble main restricted universe multiverse
-          deb [arch=armhf,arm64] http://ports.ubuntu.com/ubuntu-ports noble-updates main restricted universe multiverse
-          deb [arch=armhf,arm64] http://ports.ubuntu.com/ubuntu-ports noble-backports main restricted universe multiverse
-          EOF
-
-      - name: Add toolchain PPA
-        run: |
-          sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
-
-      - name: Restrict PPA to amd64/i386
-        run: |
-          sudo sed -i 's|^deb |deb [arch=amd64,i386] |' \
-            /etc/apt/sources.list.d/ubuntu-toolchain-r-ubuntu-test-*.list || true
-
-      - name: Update apt and install toolchains
-        run: |
-          sudo apt-get update -o Acquire::Retries=3
+          sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             build-essential \
             pkg-config \
             ninja-build \
-            gcc-14 g++-14 \
-            gcc-14-i686-linux-gnu g++-14-i686-linux-gnu \
-            gcc-14-aarch64-linux-gnu g++-14-aarch64-linux-gnu \
-            gcc-14-arm-linux-gnueabihf g++-14-arm-linux-gnueabihf
+            meson \
+            libglib2.0-dev \
+            libgtk-4-dev \
+            libadwaita-1-dev \
+            libvte-2.91-gtk4-dev \
+            libcairo2-dev \
+            libpango1.0-dev \
+            libgdk-pixbuf-2.0-dev
           sudo rm -rf /var/lib/apt/lists/*
 
-      - name: Update apt and install target deps
-        run: |
-          sudo apt-get update -o Acquire::Retries=3
-          sudo apt-get install -y --no-install-recommends \
-            libcairo2-dev:${{ matrix.deb_arch }} \
-            libglib2.0-dev:${{ matrix.deb_arch }} \
-            libgtk-4-dev:${{ matrix.deb_arch }} \
-            libadwaita-1-dev:${{ matrix.deb_arch }} \
-            libpango1.0-dev:${{ matrix.deb_arch }} \
-            libgdk-pixbuf-2.0-dev:${{ matrix.deb_arch }}
-          sudo rm -rf /var/lib/apt/lists/*
-
-      - name: Install Meson
-        run: |
-          python3 -m pip install --user meson
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-
-      - name: Show toolchain versions
-        run: |
-          ${{ matrix.cc }} --version
-          ${{ matrix.cxx }} --version
-          meson --version
-          ninja --version
-
-      - name: Check pkg-config paths
-        run: |
-          ls -la ${{ matrix.pkgdir }}/lib/pkgconfig || true
-          PKG_CONFIG_LIBDIR="${{ matrix.pkgdir }}/lib/pkgconfig:${{ matrix.pkgdir }}/share/pkgconfig" \
-            pkg-config --modversion cairo || true
-
-      - name: Generate cross file
-        run: |
-          CROSS="$RUNNER_TEMP/cross-${{ matrix.arch }}.ini"
-          cat > "$CROSS" <<EOF
-          [binaries]
-          c = '${{ matrix.cc }}'
-          cpp = '${{ matrix.cxx }}'
-          ar = '${{ matrix.ar }}'
-          strip = '${{ matrix.strip }}'
-          pkg-config = '/usr/bin/pkg-config'
-
-          [built-in options]
-          prefix = '/usr'
-          libdir = '${{ matrix.libdir }}'
-          bindir = 'bin'
-          c_std = 'c17'
-          cpp_std = 'gnu++23'
-
-          [properties]
-          pkg_config_libdir = '${{ matrix.pkgdir }}/lib/pkgconfig:${{ matrix.pkgdir }}/share/pkgconfig'
-
-          [host_machine]
-          system = 'linux'
-          cpu_family = '${{ matrix.cpu_family }}'
-          cpu = '${{ matrix.cpu }}'
-          endian = 'little'
-          EOF
-          echo "CROSS=$CROSS" >> "$GITHUB_ENV"
-
-      - name: Configure (Meson cross)
-        run: |
-          meson setup "${{ matrix.builddir }}" \
-            --cross-file "$CROSS" \
-            --buildtype=release
-
-      - name: Show meson log on failure
-        if: failure()
-        run: |
-          for d in build-*; do
-            echo "===== $d/meson-logs/meson-log.txt ====="
-            tail -n 200 "$d/meson-logs/meson-log.txt" || true
-          done
+      - name: Configure
+        run: meson setup build --buildtype=release
 
       - name: Build
-        run: |
-          ninja -C "${{ matrix.builddir }}" -v
+        run: ninja -C build -v
 
-      - name: Test (optional, only x86_64)
-        if: matrix.arch == 'x86_64'
-        run: |
-          meson test -C "${{ matrix.builddir }}" --print-errorlogs
+      - name: Test
+        run: meson test -C build --print-errorlogs
 
       - name: Package artifacts
         run: |
           mkdir -p dist
-          DESTDIR="$PWD/dist/${{ matrix.arch }}" \
-            meson install -C "${{ matrix.builddir }}"
+          DESTDIR="$PWD/dist" meson install -C build
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: artifacts-${{ matrix.arch }}
-          path: dist/${{ matrix.arch }}/
+          name: artifacts-x86_64
+          path: dist/
           if-no-files-found: error
