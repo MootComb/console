@@ -9,15 +9,15 @@ on:
 jobs:
   build:
     name: Build ${{ matrix.arch }}
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
 
     strategy:
       fail-fast: false
       matrix:
         include:
           - arch: x86
-            cc: i686-linux-gnu-gcc
-            cxx: i686-linux-gnu-g++
+            cc: i686-linux-gnu-gcc-14
+            cxx: i686-linux-gnu-g++-14
             ar: i686-linux-gnu-ar
             strip: i686-linux-gnu-strip
             cpu_family: x86
@@ -26,8 +26,8 @@ jobs:
             pkgdir: /usr/i686-linux-gnu
             builddir: build-x86
           - arch: x86_64
-            cc: gcc
-            cxx: g++
+            cc: gcc-14
+            cxx: g++-14
             ar: ar
             strip: strip
             cpu_family: x86_64
@@ -36,8 +36,8 @@ jobs:
             pkgdir: /usr
             builddir: build-x86_64
           - arch: arm
-            cc: arm-linux-gnueabihf-gcc
-            cxx: arm-linux-gnueabihf-g++
+            cc: arm-linux-gnueabihf-gcc-14
+            cxx: arm-linux-gnueabihf-g++-14
             ar: arm-linux-gnueabihf-ar
             strip: arm-linux-gnueabihf-strip
             cpu_family: arm
@@ -46,8 +46,8 @@ jobs:
             pkgdir: /usr/arm-linux-gnueabihf
             builddir: build-arm
           - arch: aarch64
-            cc: aarch64-linux-gnu-gcc
-            cxx: aarch64-linux-gnu-g++
+            cc: aarch64-linux-gnu-gcc-14
+            cxx: aarch64-linux-gnu-g++-14
             ar: aarch64-linux-gnu-ar
             strip: aarch64-linux-gnu-strip
             cpu_family: aarch64
@@ -60,6 +60,10 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Add toolchain PPA
+        run: |
+          sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
+
       - name: Update apt (with sudo)
         run: |
           sudo apt-get update
@@ -67,12 +71,10 @@ jobs:
             build-essential \
             pkg-config \
             ninja-build \
-            gcc-i686-linux-gnu \
-            g++-i686-linux-gnu \
-            gcc-aarch64-linux-gnu \
-            g++-aarch64-linux-gnu \
-            gcc-arm-linux-gnueabihf \
-            g++-arm-linux-gnueabihf
+            gcc-14 g++-14 \
+            gcc-14-i686-linux-gnu g++-14-i686-linux-gnu \
+            gcc-14-aarch64-linux-gnu g++-14-aarch64-linux-gnu \
+            gcc-14-arm-linux-gnueabihf g++-14-arm-linux-gnueabihf
           sudo rm -rf /var/lib/apt/lists/*
 
       - name: Install Meson
@@ -83,6 +85,7 @@ jobs:
       - name: Show toolchain versions
         run: |
           ${{ matrix.cc }} --version
+          ${{ matrix.cxx }} --version
           meson --version
           ninja --version
 
@@ -102,6 +105,7 @@ jobs:
           libdir = '${{ matrix.libdir }}'
           bindir = 'bin'
           c_std = 'c17'
+          cpp_std = 'gnu++23'
 
           [properties]
           pkg_config_libdir = '${{ matrix.pkgdir }}/lib/pkgconfig:${{ matrix.pkgdir }}/share/pkgconfig'
