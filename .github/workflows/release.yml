@@ -29,7 +29,8 @@ jobs:
             libcairo2-dev \
             libpango1.0-dev \
             libgdk-pixbuf-2.0-dev \
-            libsystemd-dev
+            libsystemd-dev \
+            libgtop2-dev
           sudo rm -rf /var/lib/apt/lists/*
 
       - name: Install Meson (pip)
@@ -47,6 +48,7 @@ jobs:
           pkg-config --modversion libadwaita-1
           pkg-config --modversion vte-2.91-gtk4
           pkg-config --modversion libsystemd
+          pkg-config --modversion libgtop-2.0
 
       - name: Configure
         run: meson setup build --buildtype=release
