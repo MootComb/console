@@ -16,28 +16,40 @@ jobs:
       matrix:
         include:
           - arch: x86
-            triple: i686-linux-gnu
+            cc: i686-linux-gnu-gcc
+            cxx: i686-linux-gnu-g++
+            ar: i686-linux-gnu-ar
+            strip: i686-linux-gnu-strip
             cpu_family: x86
             cpu: i686
             libdir: lib
             pkgdir: /usr/i686-linux-gnu
             builddir: build-x86
           - arch: x86_64
-            triple: x86_64-linux-gnu
+            cc: gcc
+            cxx: g++
+            ar: ar
+            strip: strip
             cpu_family: x86_64
             cpu: x86_64
             libdir: lib64
-            pkgdir: /usr/x86_64-linux-gnu
+            pkgdir: /usr
             builddir: build-x86_64
           - arch: arm
-            triple: armv7-linux-gnueabihf
+            cc: arm-linux-gnueabihf-gcc
+            cxx: arm-linux-gnueabihf-g++
+            ar: arm-linux-gnueabihf-ar
+            strip: arm-linux-gnueabihf-strip
             cpu_family: arm
             cpu: armv7hl
             libdir: lib
             pkgdir: /usr/arm-linux-gnueabihf
             builddir: build-arm
           - arch: aarch64
-            triple: aarch64-linux-gnu
+            cc: aarch64-linux-gnu-gcc
+            cxx: aarch64-linux-gnu-g++
+            ar: aarch64-linux-gnu-ar
+            strip: aarch64-linux-gnu-strip
             cpu_family: aarch64
             cpu: aarch64
             libdir: lib64
@@ -52,12 +64,15 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
-            clang llvm lld \
+            build-essential \
             pkg-config \
             ninja-build \
             gcc-i686-linux-gnu \
+            g++-i686-linux-gnu \
             gcc-aarch64-linux-gnu \
-            gcc-arm-linux-gnueabihf
+            g++-aarch64-linux-gnu \
+            gcc-arm-linux-gnueabihf \
+            g++-arm-linux-gnueabihf
           sudo rm -rf /var/lib/apt/lists/*
 
       - name: Install Meson
@@ -67,8 +82,7 @@ jobs:
 
       - name: Show toolchain versions
         run: |
-          clang --version
-          llvm-ar --version
+          ${{ matrix.cc }} --version
           meson --version
           ninja --version
 
@@ -77,16 +91,17 @@ jobs:
           CROSS="$RUNNER_TEMP/cross-${{ matrix.arch }}.ini"
           cat > "$CROSS" <<EOF
           [binaries]
-          c = ['/usr/bin/clang', '-target', '${{ matrix.triple }}']
-          cpp = ['/usr/bin/clang++', '-target', '${{ matrix.triple }}']
-          ar = '/usr/bin/llvm-ar'
-          strip = '/usr/bin/llvm-strip'
+          c = '${{ matrix.cc }}'
+          cpp = '${{ matrix.cxx }}'
+          ar = '${{ matrix.ar }}'
+          strip = '${{ matrix.strip }}'
           pkg-config = '/usr/bin/pkg-config'
 
           [built-in options]
           prefix = '/usr'
           libdir = '${{ matrix.libdir }}'
           bindir = 'bin'
+          c_std = 'c17'
 
           [properties]
           pkg_config_libdir = '${{ matrix.pkgdir }}/lib/pkgconfig:${{ matrix.pkgdir }}/share/pkgconfig'
@@ -104,6 +119,14 @@ jobs:
           meson setup "${{ matrix.builddir }}" \
             --cross-file "$CROSS" \
             --buildtype=release
+
+      - name: Show meson log on failure
+        if: failure()
+        run: |
+          for d in build-*; do
+            echo "===== $d/meson-logs/meson-log.txt ====="
+            tail -n 200 "$d/meson-logs/meson-log.txt" || true
+          done
 
       - name: Build
         run: |
