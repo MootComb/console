@@ -8,15 +8,11 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ubuntu-26.04
 
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-
-      - name: Add toolchain PPA
-        run: |
-          sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
 
       - name: Install system dependencies
         run: |
@@ -26,7 +22,6 @@ jobs:
             pkg-config \
             ninja-build \
             python3-pip \
-            gcc-14 g++-14 \
             libglib2.0-dev \
             libgtk-4-dev \
             libadwaita-1-dev \
@@ -46,16 +41,15 @@ jobs:
         run: |
           meson --version
           ninja --version
-          gcc-14 --version
-          g++-14 --version
+          gcc --version
+          g++ --version
           pkg-config --modversion gtk4
           pkg-config --modversion libadwaita-1
           pkg-config --modversion vte-2.91-gtk4
           pkg-config --modversion libsystemd
 
       - name: Configure
-        run: |
-          CC=gcc-14 CXX=g++-14 meson setup build --buildtype=release
+        run: meson setup build --buildtype=release
 
       - name: Show meson log on failure
         if: failure()
