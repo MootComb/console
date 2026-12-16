@@ -33,7 +33,8 @@ jobs:
             libvte-2.91-gtk4-dev \
             libcairo2-dev \
             libpango1.0-dev \
-            libgdk-pixbuf-2.0-dev
+            libgdk-pixbuf-2.0-dev \
+            libsystemd-dev
           sudo rm -rf /var/lib/apt/lists/*
 
       - name: Install Meson (pip)
@@ -50,6 +51,7 @@ jobs:
           pkg-config --modversion gtk4
           pkg-config --modversion libadwaita-1
           pkg-config --modversion vte-2.91-gtk4
+          pkg-config --modversion libsystemd
 
       - name: Configure
         run: |
