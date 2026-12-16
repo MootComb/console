@@ -35,6 +35,20 @@ jobs:
             desktop-file-utils
           sudo rm -rf /var/lib/apt/lists/*
 
+      - name: Create gsettings-desktop-schemas.pc if missing
+        run: |
+          if ! pkg-config --exists gsettings-desktop-schemas; then
+            VERSION=$(dpkg-query -W -f='${Version}' gsettings-desktop-schemas | cut -d: -f2 | cut -d- -f1)
+            sudo tee /usr/share/pkgconfig/gsettings-desktop-schemas.pc > /dev/null <<EOF
+          prefix=/usr
+          datadir=\${prefix}/share
+          schemasdir=\${datadir}/glib-2.0/schemas
+          Name: gsettings-desktop-schemas
+          Description: GSettings desktop-wide schemas
+          Version: ${VERSION}
+          EOF
+          fi
+
       - name: Install Meson (pip)
         run: |
           python3 -m pip install --user --break-system-packages meson
@@ -56,13 +70,6 @@ jobs:
 
       - name: Configure
         run: meson setup build --buildtype=release
-
-      - name: Show configure result
-        run: |
-          echo "===== meson-log.txt (tail) ====="
-          tail -n 100 build/meson-logs/meson-log.txt || true
-          echo "===== build targets ====="
-          ninja -C build -t targets 2>/dev/null | head -n 50 || true
 
       - name: Show meson log on failure
         if: failure()
