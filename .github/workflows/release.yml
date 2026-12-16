@@ -34,6 +34,21 @@ jobs:
             gsettings-desktop-schemas
           sudo rm -rf /var/lib/apt/lists/*
 
+      - name: Locate gsettings-desktop-schemas.pc
+        run: |
+          echo "===== dpkg -L ====="
+          dpkg -L gsettings-desktop-schemas | grep -i '\.pc' || true
+          echo "===== find ====="
+          find /usr -name 'gsettings-desktop-schemas.pc' 2>/dev/null || true
+          echo "===== pkg-config pc_path ====="
+          pkg-config --variable pc_path pkg-config
+          echo "===== PKG_CONFIG_PATH ====="
+          echo "${PKG_CONFIG_PATH:-<empty>}"
+
+      - name: Export PKG_CONFIG_PATH
+        run: |
+          echo "PKG_CONFIG_PATH=/usr/share/pkgconfig:/usr/lib/x86_64-linux-gnu/pkgconfig:/usr/local/share/pkgconfig:/usr/local/lib/x86_64-linux-gnu/pkgconfig" >> "$GITHUB_ENV"
+
       - name: Install Meson (pip)
         run: |
           python3 -m pip install --user --break-system-packages meson
