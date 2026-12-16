@@ -1029,27 +1029,11 @@ void
 kgx_terminal_accept_paste (KgxTerminal *self,
                            const char  *text)
 {
-  g_autofree char *striped = g_strchug (g_strdup (text));
-  size_t len;
-
   g_return_if_fail (KGX_IS_TERMINAL (self));
 
   if (G_UNLIKELY (!kgx_str_non_empty (text))) {
     return;
   }
 
-  len = strlen (striped);
-
-  if (g_strstr_len (striped, len, "sudo") != NULL &&
-      g_strstr_len (striped, len, "\n") != NULL) {
-    kgx_paste_dialog_run (g_object_new (KGX_TYPE_PASTE_DIALOG,
-                                        "content", text,
-                                        NULL),
-                          GTK_WIDGET (self),
-                          self->cancellable,
-                          got_paste,
-                          g_object_ref (self));
-  } else {
-    vte_terminal_paste_text (VTE_TERMINAL (self), text);
-  }
+  vte_terminal_paste_text (VTE_TERMINAL (self), text);
 }
