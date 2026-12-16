@@ -14,14 +14,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Install dependencies
+      - name: Install system dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             build-essential \
             pkg-config \
             ninja-build \
-            meson \
+            python3-pip \
             libglib2.0-dev \
             libgtk-4-dev \
             libadwaita-1-dev \
@@ -30,6 +30,16 @@ jobs:
             libpango1.0-dev \
             libgdk-pixbuf-2.0-dev
           sudo rm -rf /var/lib/apt/lists/*
+
+      - name: Install Meson (pip)
+        run: |
+          python3 -m pip install --user --break-system-packages meson
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Show versions
+        run: |
+          meson --version
+          ninja --version
 
       - name: Configure
         run: meson setup build --buildtype=release
