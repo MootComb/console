@@ -45,9 +45,19 @@ jobs:
           echo "===== PKG_CONFIG_PATH ====="
           echo "${PKG_CONFIG_PATH:-<empty>}"
 
-      - name: Export PKG_CONFIG_PATH
+      - name: Create gsettings-desktop-schemas.pc if missing
         run: |
-          echo "PKG_CONFIG_PATH=/usr/share/pkgconfig:/usr/lib/x86_64-linux-gnu/pkgconfig:/usr/local/share/pkgconfig:/usr/local/lib/x86_64-linux-gnu/pkgconfig" >> "$GITHUB_ENV"
+          if ! pkg-config --exists gsettings-desktop-schemas; then
+            VERSION=$(dpkg-query -W -f='${Version}' gsettings-desktop-schemas | cut -d: -f2 | cut -d- -f1)
+            sudo tee /usr/share/pkgconfig/gsettings-desktop-schemas.pc > /dev/null <<EOF
+          prefix=/usr
+          datadir=\${prefix}/share
+          schemasdir=\${datadir}/glib-2.0/schemas
+          Name: gsettings-desktop-schemas
+          Description: GSettings desktop-wide schemas
+          Version: ${VERSION}
+          EOF
+          fi
 
       - name: Install Meson (pip)
         run: |
@@ -60,12 +70,12 @@ jobs:
           ninja --version
           gcc --version
           g++ --version
-          pkg-config --modversion gtk4
-          pkg-config --modversion libadwaita-1
-          pkg-config --modversion vte-2.91-gtk4
-          pkg-config --modversion libsystemd
-          pkg-config --modversion libgtop-2.0
-          pkg-config --modversion gsettings-desktop-schemas
+          pkg-config --modversion gtk4 || true
+          pkg-config --modversion libadwaita-1 || true
+          pkg-config --modversion vte-2.91-gtk4 || true
+          pkg-config --modversion libsystemd || true
+          pkg-config --modversion libgtop-2.0 || true
+          pkg-config --modversion gsettings-desktop-schemas || echo "gsettings-desktop-schemas: NOT FOUND"
 
       - name: Configure
         run: meson setup build --buildtype=release
