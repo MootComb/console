@@ -30,7 +30,8 @@ jobs:
             libpango1.0-dev \
             libgdk-pixbuf-2.0-dev \
             libsystemd-dev \
-            libgtop2-dev
+            libgtop2-dev \
+            gsettings-desktop-schemas
           sudo rm -rf /var/lib/apt/lists/*
 
       - name: Install Meson (pip)
@@ -49,6 +50,7 @@ jobs:
           pkg-config --modversion vte-2.91-gtk4
           pkg-config --modversion libsystemd
           pkg-config --modversion libgtop-2.0
+          pkg-config --modversion gsettings-desktop-schemas
 
       - name: Configure
         run: meson setup build --buildtype=release
