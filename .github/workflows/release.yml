@@ -31,33 +31,9 @@ jobs:
             libgdk-pixbuf-2.0-dev \
             libsystemd-dev \
             libgtop2-dev \
-            gsettings-desktop-schemas
+            gsettings-desktop-schemas \
+            desktop-file-utils
           sudo rm -rf /var/lib/apt/lists/*
-
-      - name: Locate gsettings-desktop-schemas.pc
-        run: |
-          echo "===== dpkg -L ====="
-          dpkg -L gsettings-desktop-schemas | grep -i '\.pc' || true
-          echo "===== find ====="
-          find /usr -name 'gsettings-desktop-schemas.pc' 2>/dev/null || true
-          echo "===== pkg-config pc_path ====="
-          pkg-config --variable pc_path pkg-config
-          echo "===== PKG_CONFIG_PATH ====="
-          echo "${PKG_CONFIG_PATH:-<empty>}"
-
-      - name: Create gsettings-desktop-schemas.pc if missing
-        run: |
-          if ! pkg-config --exists gsettings-desktop-schemas; then
-            VERSION=$(dpkg-query -W -f='${Version}' gsettings-desktop-schemas | cut -d: -f2 | cut -d- -f1)
-            sudo tee /usr/share/pkgconfig/gsettings-desktop-schemas.pc > /dev/null <<EOF
-          prefix=/usr
-          datadir=\${prefix}/share
-          schemasdir=\${datadir}/glib-2.0/schemas
-          Name: gsettings-desktop-schemas
-          Description: GSettings desktop-wide schemas
-          Version: ${VERSION}
-          EOF
-          fi
 
       - name: Install Meson (pip)
         run: |
@@ -75,10 +51,18 @@ jobs:
           pkg-config --modversion vte-2.91-gtk4 || true
           pkg-config --modversion libsystemd || true
           pkg-config --modversion libgtop-2.0 || true
-          pkg-config --modversion gsettings-desktop-schemas || echo "gsettings-desktop-schemas: NOT FOUND"
+          pkg-config --modversion gsettings-desktop-schemas || true
+          desktop-file-validate --version || true
 
       - name: Configure
         run: meson setup build --buildtype=release
+
+      - name: Show configure result
+        run: |
+          echo "===== meson-log.txt (tail) ====="
+          tail -n 100 build/meson-logs/meson-log.txt || true
+          echo "===== build targets ====="
+          ninja -C build -t targets 2>/dev/null | head -n 50 || true
 
       - name: Show meson log on failure
         if: failure()
