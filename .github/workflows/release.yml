@@ -1,0 +1,82 @@
+name: Build kgx binary
+
+on:
+  push:
+    branches: [ main ]
+    tags: [ 'v*' ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: Build kgx
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+
+      - name: Install dependencies
+        run: |
+          apt-get update
+          apt-get install -y \
+            build-essential \
+            meson \
+            ninja-build \
+            pkg-config \
+            gettext \
+            libglib2.0-dev \
+            libgtk-4-dev \
+            libadwaita-1-dev \
+            libvte-2.91-gtk4-dev \
+            libpcre2-dev \
+            libgirepository1.0-dev \
+            gobject-introspection \
+            desktop-file-utils \
+            libappstream-dev
+
+      - name: Configure
+        run: meson setup build --prefix=/usr --buildtype=release -Dtests=false
+
+      - name: Compile
+        run: meson compile -C build
+
+      - name: Locate binary
+        id: findbin
+        run: |
+          BIN=$(find build -type f -executable \( -name 'kgx' -o -name 'console' -o -name 'mootcomb' \) | head -1)
+          if [ -z "$BIN" ]; then
+            echo "binary not found"
+            find build -type f -executable
+            exit 1
+          fi
+          echo "bin=$BIN" >> "$GITHUB_OUTPUT"
+
+      - name: Prepare asset
+        run: |
+          mkdir -p dist
+          cp "${{ steps.findbin.outputs.bin }}" dist/kgx
+          chmod 0755 dist/kgx
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: kgx-binary
+          path: dist/kgx
+
+      - name: Create release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          name: MootComb ${{ github.ref_name }}
+          tag_name: ${{ github.ref_name }}
+          generate_release_notes: true
+          files: dist/kgx
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
