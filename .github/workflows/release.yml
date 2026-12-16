@@ -16,6 +16,7 @@ jobs:
       matrix:
         include:
           - arch: x86
+            deb_arch: i386
             cc: i686-linux-gnu-gcc-14
             cxx: i686-linux-gnu-g++-14
             ar: i686-linux-gnu-ar
@@ -26,6 +27,7 @@ jobs:
             pkgdir: /usr/i686-linux-gnu
             builddir: build-x86
           - arch: x86_64
+            deb_arch: amd64
             cc: gcc-14
             cxx: g++-14
             ar: ar
@@ -36,6 +38,7 @@ jobs:
             pkgdir: /usr
             builddir: build-x86_64
           - arch: arm
+            deb_arch: armhf
             cc: arm-linux-gnueabihf-gcc-14
             cxx: arm-linux-gnueabihf-g++-14
             ar: arm-linux-gnueabihf-ar
@@ -46,6 +49,7 @@ jobs:
             pkgdir: /usr/arm-linux-gnueabihf
             builddir: build-arm
           - arch: aarch64
+            deb_arch: arm64
             cc: aarch64-linux-gnu-gcc-14
             cxx: aarch64-linux-gnu-g++-14
             ar: aarch64-linux-gnu-ar
@@ -60,11 +64,24 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Enable multiarch
+        run: |
+          sudo dpkg --add-architecture i386
+          sudo dpkg --add-architecture armhf
+          sudo dpkg --add-architecture arm64
+
+      - name: Add arm ports sources
+        run: |
+          sudo tee /etc/apt/sources.list.d/ports.list > /dev/null <<'EOF'
+          deb [arch=armhf,arm64] http://ports.ubuntu.com/ubuntu-ports noble main universe
+          deb [arch=armhf,arm64] http://ports.ubuntu.com/ubuntu-ports noble-updates main universe
+          EOF
+
       - name: Add toolchain PPA
         run: |
           sudo add-apt-repository -y ppa:ubuntu-toolchain-r/test
 
-      - name: Update apt (with sudo)
+      - name: Update apt and install toolchains
         run: |
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
@@ -75,6 +92,18 @@ jobs:
             gcc-14-i686-linux-gnu g++-14-i686-linux-gnu \
             gcc-14-aarch64-linux-gnu g++-14-aarch64-linux-gnu \
             gcc-14-arm-linux-gnueabihf g++-14-arm-linux-gnueabihf
+          sudo rm -rf /var/lib/apt/lists/*
+
+      - name: Update apt and install target deps
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libcairo2-dev:${{ matrix.deb_arch }} \
+            libglib2.0-dev:${{ matrix.deb_arch }} \
+            libgtk-4-dev:${{ matrix.deb_arch }} \
+            libadwaita-1-dev:${{ matrix.deb_arch }} \
+            libpango1.0-dev:${{ matrix.deb_arch }} \
+            libgdk-pixbuf-2.0-dev:${{ matrix.deb_arch }}
           sudo rm -rf /var/lib/apt/lists/*
 
       - name: Install Meson
@@ -88,6 +117,12 @@ jobs:
           ${{ matrix.cxx }} --version
           meson --version
           ninja --version
+
+      - name: Check pkg-config paths
+        run: |
+          ls -la ${{ matrix.pkgdir }}/lib/pkgconfig || true
+          PKG_CONFIG_LIBDIR="${{ matrix.pkgdir }}/lib/pkgconfig:${{ matrix.pkgdir }}/share/pkgconfig" \
+            pkg-config --modversion cairo || true
 
       - name: Generate cross file
         run: |
