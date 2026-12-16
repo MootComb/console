@@ -14,6 +14,12 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - name: Find gdesktop-enums.h package
+        run: |
+          apt-cache search gdesktop-enums || true
+          apt-cache search gsettings-desktop-schemas || true
+          apt-file search gdesktop-enums.h 2>/dev/null || true
+
       - name: Install system dependencies
         run: |
           sudo apt-get update
@@ -33,6 +39,7 @@ jobs:
             libsystemd-dev \
             libgtop2-dev \
             gsettings-desktop-schemas \
+            libgsettings-desktop-schemas-dev \
             desktop-file-utils
           sudo rm -rf /var/lib/apt/lists/*
 
