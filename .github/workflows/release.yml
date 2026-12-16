@@ -22,6 +22,7 @@ jobs:
             pkg-config \
             ninja-build \
             python3-pip \
+            gettext \
             libglib2.0-dev \
             libgtk-4-dev \
             libadwaita-1-dev \
@@ -60,6 +61,7 @@ jobs:
           ninja --version
           gcc --version
           g++ --version
+          msgfmt --version || true
           pkg-config --modversion gtk4 || true
           pkg-config --modversion libadwaita-1 || true
           pkg-config --modversion vte-2.91-gtk4 || true
