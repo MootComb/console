@@ -20,17 +20,17 @@ fi
 ASSET="artifacts-${ASSET_ARCH}-${TAG}.tar.gz"
 URL="https://github.com/${REPO}/releases/download/${TAG}/${ASSET}"
 
-TMP=$(mktemp -d)
-trap 'rm -rf "${TMP}"' EXIT
+WORKDIR="kgx-install-tmp"
+rm -rf "${WORKDIR}"
+mkdir -p "${WORKDIR}"
 
 echo "Downloading ${ASSET} (${TAG})..."
-curl -fsSL "${URL}" -o "${TMP}/${ASSET}"
-tar -C "${TMP}" -xzf "${TMP}/${ASSET}"
+curl -fsSL "${URL}" -o "${WORKDIR}/${ASSET}"
+tar -C "${WORKDIR}" -xzf "${WORKDIR}/${ASSET}"
 
-cp -v "${TMP}/bin/${BIN_NAME}" /usr/bin/${BIN_NAME}
-cp -rv "${TMP}/share/"* /usr/share/
-glib-compile-schemas /usr/share/glib-2.0/schemas/
-update-desktop-database /usr/share/applications/
+chattr -i /usr/bin/${BIN_NAME} 2>/dev/null || true
+cp -v "${WORKDIR}/usr/local/bin/${BIN_NAME}" /usr/bin/${BIN_NAME}
 chattr +i /usr/bin/${BIN_NAME}
+rm -rf "${WORKDIR}"
 
 echo "Installed ${BIN_NAME} ${TAG} (${ASSET_ARCH})"
