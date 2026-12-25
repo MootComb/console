@@ -7,8 +7,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: console main\n"
 "Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/console/-/issues/\n"
-"POT-Creation-Date: 2026-03-16 01:41+0000\n"
-"PO-Revision-Date: 2026-04-29 21:47+0200\n"
+"POT-Creation-Date: 2026-10-24 01:31+0000\n"
+"PO-Revision-Date: 2026-12-25 15:46+0100\n"
 "Last-Translator: Peter Mráz <etkinator@gmail.com>\n"
 "Language-Team: Slovak <gnome-sk-list@gnome.org>\n"
 "Language: sk\n"
@@ -39,6 +39,10 @@ msgstr "Nové okno"
 msgid "New Tab"
 msgstr "Nová karta"
 
+#: data/org.gnome.Console.gschema.xml.in:66
+msgid "Bypass the ‘Close Tab?’ or ‘Close Window?’ dialogues"
+msgstr "Preskočiť dialógové okná „Zavrieť kartu?“ alebo „Zavrieť okno?“"
+
 #: data/org.gnome.Console.metainfo.xml.in.in:9 src/kgx-about.c:102
 msgid "Terminal Emulator"
 msgstr "Emulátor terminálu"
@@ -46,13 +50,14 @@ msgstr "Emulátor terminálu"
 #: data/org.gnome.Console.metainfo.xml.in.in:11
 msgid "A simple user-friendly terminal emulator for the GNOME desktop."
 msgstr ""
-"Jednoduchý a priateľský emulátor terminálu pre pracovné prostredie GNOME."
+"Jednoduchý a používateľsky prívetivý emulátor terminálu pre pracovné prostredie GNOME."
 
 #: data/org.gnome.Console.metainfo.xml.in.in:26
 msgid "Terminal window"
 msgstr "Okno terminálu"
 
-#: data/org.gnome.Console.metainfo.xml.in.in:621 src/kgx-about.c:166
+#: data/org.gnome.Console.metainfo.xml.in.in:691
+#: data/org.gnome.Console.metainfo.xml.in.in:693 src/kgx-about.c:166
 msgid "The GNOME Project"
 msgstr "Projekt GNOME"
 
@@ -213,7 +218,7 @@ msgstr "Reťazec farby má nesprávnu dĺžku"
 #: src/kgx-drop-target.c:509
 msgctxt "toast-message"
 msgid "Drop Failed"
-msgstr "Pustenie zlyhalo"
+msgstr "Presunutie zlyhalo"
 
 #: src/kgx-drop-target.c:201 src/kgx-drop-target.c:253
 msgctxt "spad-message"
@@ -221,7 +226,7 @@ msgid ""
 "An unexpected error occurred whilst receiving a URI list drop. Please "
 "include the following information if you report the error."
 msgstr ""
-"Pri prijímaní pusteného zoznamu URI nastala neočakávaná chyba. Ak budete "
+"Pri prijímaní presunutého zoznamu URI nastala neočakávaná chyba. Ak budete "
 "chybu nahlasovať, priložte nasledujúce informácie."
 
 #: src/kgx-drop-target.c:337
@@ -230,7 +235,7 @@ msgid ""
 "An unexpected error occurred whilst receiving a file list drop. Please "
 "include the following information if you report the error."
 msgstr ""
-"Pri prijímaní pusteného zoznamu súborov nastala neočakávaná chyba. Ak budete "
+"Pri prijímaní presunutého zoznamu súborov nastala neočakávaná chyba. Ak budete "
 "chybu nahlasovať, priložte nasledujúce informácie."
 
 #: src/kgx-drop-target.c:371
@@ -239,7 +244,7 @@ msgid ""
 "An unexpected error occurred whilst receiving a text drop. Please include "
 "the following information if you report the error."
 msgstr ""
-"Pri prijímaní pusteného textu nastala neočakávaná chyba. Ak budete chybu "
+"Pri prijímaní presunutého textu nastala neočakávaná chyba. Ak budete chybu "
 "nahlasovať, priložte nasledujúce informácie."
 
 #: src/kgx-drop-target.c:512
@@ -276,7 +281,7 @@ msgstr "%i stĺpcov %i riadkov"
 #. * this string will only be seen when the running program has
 #. * failed to set a title, and exists purely to avoid blank tabs
 #.
-#: src/kgx-pages.c:508
+#: src/kgx-pages.c:513
 #, c-format
 msgid "Tab %i"
 msgstr "Karta %i"
@@ -321,7 +326,7 @@ msgstr "<b>Zlyhalo spustenie</b> — %s"
 # Titulok dialogu
 #: src/kgx-spad.c:194
 msgid "Unable To Open"
-msgstr "Nepodarilo sa otvorenie"
+msgstr "Nepodarilo sa otvoriť"
 
 #: src/kgx-spad.c:197
 #, c-format
@@ -357,12 +362,12 @@ msgstr "_Podrobnosti"
 #: src/kgx-tab.c:889
 #, c-format
 msgid "<b>Read Only</b> — Command exited with code %i"
-msgstr "<b>Iba načítanie</b> — Príkaz skončil s kódom %i"
+msgstr "<b>Iba na čítanie</b> — Príkaz skončil s kódom %i"
 
 #. Translators: <b> </b> marks the text as bold, ensure they are matched please!
 #: src/kgx-tab.c:897
 msgid "<b>Read Only</b> — Command exited"
-msgstr "<b>Iba načítanie</b> — Príkaz skončil"
+msgstr "<b>Iba na čítanie</b> — Príkaz skončil"
 
 #: src/kgx-tab.c:917
 msgid "Command completed"
@@ -387,7 +392,7 @@ msgctxt "toast-message"
 msgid "Couldn't Open Link"
 msgstr "Nepodarilo sa otvoriť odkaz"
 
-#: src/kgx-terminal.c:360
+#: src/kgx-terminal.c:362
 #, c-format
 msgctxt "spad-message"
 msgid ""
@@ -397,7 +402,7 @@ msgstr ""
 "Odkaz “<a href=\"%s\">%s</a>“ používa protokol „%s“, pre ktorý nie je "
 "nainštalovaná žiadna aplikácia."
 
-#: src/kgx-terminal.c:373
+#: src/kgx-terminal.c:375
 #, c-format
 msgctxt "spad-message"
 msgid ""
@@ -407,13 +412,13 @@ msgstr ""
 "Pri otváraní odkazu „<a href=\"%s\">%s</a>“ došlo k neočakávanej chybe. Ak "
 "budete chybu nahlasovať, priložte prosím nasledujúce informácie."
 
-#: src/kgx-terminal.c:421
+#: src/kgx-terminal.c:423
 #, c-format
 msgctxt "spad-message"
 msgid "The link “<a href=\"%s\">%s</a>” is malformed."
 msgstr "Odkaz „<a href=\"%s\">%s</a>“ má neplatný formát."
 
-#: src/kgx-terminal.c:440
+#: src/kgx-terminal.c:442
 #, c-format
 msgctxt "spad-message"
 msgid ""
@@ -426,12 +431,12 @@ msgstr ""
 "\n"
 "Toto zariadenie je „%s“ a cieľové umiestnenie sa nachádza na „%s“."
 
-#: src/kgx-terminal.c:511
+#: src/kgx-terminal.c:513
 msgctxt "toast-message"
 msgid "Couldn't Paste Text"
 msgstr "Nepodarilo sa vložiť text"
 
-#: src/kgx-terminal.c:514
+#: src/kgx-terminal.c:516
 msgctxt "spad-message"
 msgid ""
 "An unexpected error occurred whilst reading the clipboard. Please include "
@@ -440,12 +445,12 @@ msgstr ""
 "Pri čítaní schránky došlo k neočakávanej chybe. Ak budete chybu nahlasovať, "
 "priložte prosím nasledujúce informácie."
 
-#: src/kgx-terminal.c:575
+#: src/kgx-terminal.c:577
 msgctxt "toast-message"
 msgid "Couldn't Show File"
 msgstr "Nepodarilo sa zobraziť súbor"
 
-#: src/kgx-terminal.c:578
+#: src/kgx-terminal.c:580
 msgctxt "spad-message"
 msgid ""
 "An unexpected error occurred whilst showing the file. Please include the "
@@ -454,12 +459,12 @@ msgstr ""
 "Pri zobrazovaní súboru došlo k neočakávanej chybe. Ak budete chybu "
 "nahlasovať, priložte prosím nasledujúce informácie."
 
-#: src/kgx-terminal.c:599
+#: src/kgx-terminal.c:601
 msgctxt "toast-message"
 msgid "Couldn't Open Folder"
 msgstr "Nepodarilo sa otvoriť priečinok"
 
-#: src/kgx-terminal.c:602
+#: src/kgx-terminal.c:604
 msgctxt "spad-message"
 msgid ""
 "An unexpected error occurred whilst opening the folder. Please include the "
@@ -469,21 +474,21 @@ msgstr ""
 "nahlasovať, priložte prosím nasledujúce informácie."
 
 # well-spelled: Ctrl
-#: src/kgx-terminal.c:696
+#: src/kgx-terminal.c:698
 #, c-format
 msgid ""
 "Ctrl-click to open:\n"
 "%s"
 msgstr ""
-"Ctrl-kliknúť otvoríte:\n"
+"Kliknutím so stlačeným klávesom Ctrl otvoríte:\n"
 "%s"
 
-#: src/kgx-terminal.c:984
+#: src/kgx-terminal.c:1009
 msgctxt "toast-message"
 msgid "Couldn't Paste"
-msgstr "Nepodarilo sa vloženie"
+msgstr "Nepodarilo sa vložiť"
 
-#: src/kgx-terminal.c:987
+#: src/kgx-terminal.c:1012
 msgctxt "spad-message"
 msgid ""
 "An unexpected error occurred whilst processing the clipboard. Please include "
@@ -504,15 +509,15 @@ msgstr "Kopírovať _adresu odkazu"
 msgid "_Copy"
 msgstr "_Kopírovať"
 
-#: src/kgx-terminal.ui:29
+#: src/kgx-terminal.ui:28
 msgid "_Select All"
 msgstr "Vybr_ať všetko"
 
-#: src/kgx-terminal.ui:36 src/kgx-window.ui:285
+#: src/kgx-terminal.ui:35 src/kgx-window.ui:285
 msgid "Leave _Fullscreen"
 msgstr "Opustiť _celú obrazovku"
 
-#: src/kgx-terminal.ui:43
+#: src/kgx-terminal.ui:42
 msgid "Show in _Files"
 msgstr "Zobraziť v aplikácii _Súbory"
 
@@ -531,7 +536,7 @@ msgstr "Tmavý štýl"
 #. Translators: ‘command’ is the argument name, and shouldn't be translated
 #: src/kgx-utils.c:114
 msgid "Missing argument for --command"
-msgstr "Chýbajúca voľba pre argument --command"
+msgstr "Chýba argument voľby --command"
 
 #: src/kgx-utils.c:129
 msgid "Cannot use both --command and positional parameters"
@@ -564,7 +569,7 @@ msgstr "_O aplikácii Konzola"
 # tooltip
 #: src/kgx-window.ui:148
 msgid "Find in Terminal"
-msgstr "Nájdi v termináli"
+msgstr "Nájsť v termináli"
 
 #: src/kgx-window.ui:160
 msgid "Leave Fullscreen"
@@ -572,7 +577,7 @@ msgstr "Opustiť celú obrazovku"
 
 #: src/kgx-window.ui:167
 msgid "Main Menu"
-msgstr "Hlavné menu"
+msgstr "Hlavná ponuka"
 
 # tooltip
 #: src/kgx-window.ui:185
@@ -661,7 +666,7 @@ msgstr "Prehrať _zvuk"
 
 #: src/preferences/kgx-preferences-window.ui:100
 msgid "_Visual Effects"
-msgstr "Vizuálne efekty"
+msgstr "_Vizuálne efekty"
 
 #: src/shortcuts-dialog.ui:7
 msgctxt "shortcut window"
@@ -711,7 +716,7 @@ msgstr "Zatvorenie karty"
 #: src/shortcuts-dialog.ui:56
 msgctxt "shortcut window"
 msgid "Show All Tabs"
-msgstr "Zobrazenie všetkých karit"
+msgstr "Zobrazenie všetkých kariet"
 
 #: src/shortcuts-dialog.ui:62
 msgctxt "shortcut window"
