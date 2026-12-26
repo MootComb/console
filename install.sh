@@ -20,7 +20,7 @@ fi
 ASSET="artifacts-${ASSET_ARCH}-${TAG}.tar.gz"
 URL="https://github.com/${REPO}/releases/download/${TAG}/${ASSET}"
 
-WORKDIR="kgx-install-tmp"
+WORKDIR="/tmp/kgx-install"
 rm -rf "${WORKDIR}"
 mkdir -p "${WORKDIR}"
 
@@ -29,6 +29,7 @@ curl -fsSL "${URL}" -o "${WORKDIR}/${ASSET}"
 tar -C "${WORKDIR}" -xzf "${WORKDIR}/${ASSET}"
 
 chattr -i /usr/bin/${BIN_NAME} 2>/dev/null || true
+rm -f /usr/bin/${BIN_NAME}
 cp -v "${WORKDIR}/usr/local/bin/${BIN_NAME}" /usr/bin/${BIN_NAME}
 chattr +i /usr/bin/${BIN_NAME}
 rm -rf "${WORKDIR}"
