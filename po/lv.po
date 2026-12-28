@@ -2,212 +2,146 @@
 # This file is distributed under the same license as the PACKAGE package.
 #
 # SPDX-FileCopyrightText: 2022, 2023, 2024 Rūdolfs Mazurs <rudolfs.mazurs@gmail.com>
+# Rihards Priedītis <rprieditis@gmail.com>, 2026.
 msgid ""
 msgstr ""
 "Project-Id-Version: \n"
-"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/console/issues/\n"
-"POT-Creation-Date: 2024-09-11 22:34+0000\n"
-"PO-Revision-Date: 2024-10-01 15:41+0300\n"
-"Last-Translator: Rūdolfs Mazurs <rudolfs.mazurs@gmail.com>\n"
-"Language-Team: Latvian <lata-l10n@googlegroups.com>\n"
+"Report-Msgid-Bugs-To: https://gitlab.gnome.org/GNOME/console/-/issues/\n"
+"POT-Creation-Date: 2026-10-24 01:31+0000\n"
+"PO-Revision-Date: 2026-12-21 21:41+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
+"Language-Team: Latvian <translation-team-lv@googlegroups.com>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 :"
-" 2);\n"
-"X-Generator: Lokalize 23.08.5\n"
+"Plural-Forms: nplurals=3; plural=(n%10==0 || (n%100>=11 && n%100<=19) ? 0 : "
+"n%10==1 && n%100!=11 ? 1 : 2);\n"
+"X-Generator: Poedit 3.10\n"
 
-#: data/org.gnome.Console.desktop.in.in:3
+#: data/org.gnome.Console.desktop.in.in:2
 #: data/org.gnome.Console.metainfo.xml.in.in:8 src/kgx-application.h:26
+#: src/kgx-window.ui:52
 msgid "Console"
 msgstr "Konsole"
 
-#. Translators: Search terms to find this application. Do NOT translate or localize the semicolons! The list MUST also end with a semicolon!
-#: data/org.gnome.Console.desktop.in.in:8
+#. Translators: Search terms to find this application. Do NOT translate or
+#. localize the semicolons! The list MUST also end with a semicolon!
+#: data/org.gnome.Console.desktop.in.in:7
 msgid "command;prompt;cmd;commandline;run;shell;terminal;kgx;kings cross;"
 msgstr ""
 "komanda;uzvedne;cmd;komandrinda;palaist;čaula;terminālis;kgx;kings cross;"
 
-#: data/org.gnome.Console.desktop.in.in:21
+#: data/org.gnome.Console.desktop.in.in:20
 msgid "New Window"
 msgstr "Jauns logs"
 
-#: data/org.gnome.Console.desktop.in.in:27 src/kgx-window.ui:174
+#: data/org.gnome.Console.desktop.in.in:26 src/kgx-window.ui:246
 msgid "New Tab"
 msgstr "Jauna cilne"
 
-#: data/org.gnome.Console.metainfo.xml.in.in:9 src/kgx-about.c:99
+#: data/org.gnome.Console.gschema.xml.in:66
+msgid "Bypass the ‘Close Tab?’ or ‘Close Window?’ dialogues"
+msgstr "Apiet dialoglodziņus „Aizvērt cilni?” vai „Aizvērt logu?”"
+
+#: data/org.gnome.Console.metainfo.xml.in.in:9 src/kgx-about.c:102
 msgid "Terminal Emulator"
-msgstr "Termināļa emulatori"
+msgstr "Termināļa emulators"
 
 #: data/org.gnome.Console.metainfo.xml.in.in:11
 msgid "A simple user-friendly terminal emulator for the GNOME desktop."
 msgstr "Vienkāršs, lietotājam draudzīgs termināļa emulators GNOME darbvirsmai."
 
-#: data/org.gnome.Console.metainfo.xml.in.in:30
+#: data/org.gnome.Console.metainfo.xml.in.in:26
 msgid "Terminal window"
 msgstr "Termināļa logs"
 
-#: data/org.gnome.Console.metainfo.xml.in.in:434 src/kgx-window.c:534
+#: data/org.gnome.Console.metainfo.xml.in.in:691
+#: data/org.gnome.Console.metainfo.xml.in.in:693 src/kgx-about.c:166
 msgid "The GNOME Project"
 msgstr "GNOME projekts"
 
-#: src/help-overlay.ui:12
-msgctxt "shortcut window"
-msgid "Application"
-msgstr "Lietotne"
-
-#: src/help-overlay.ui:16
-msgctxt "shortcut window"
-msgid "New Window"
-msgstr "Jauns logs"
-
-#: src/help-overlay.ui:23
-msgctxt "shortcut window"
-msgid "Terminal"
-msgstr "Terminālis"
-
-#: src/help-overlay.ui:27
-msgctxt "shortcut window"
-msgid "Find"
-msgstr "Meklēt"
-
-#: src/help-overlay.ui:33
-msgctxt "shortcut window"
-msgid "Copy"
-msgstr "Kopēt"
-
-#: src/help-overlay.ui:39
-msgctxt "shortcut window"
-msgid "Paste"
-msgstr "Ielīmēt"
-
-#: src/help-overlay.ui:46
-msgctxt "shortcut window"
-msgid "Tabs"
-msgstr "Cilnes"
-
-#: src/help-overlay.ui:50
-msgctxt "shortcut window"
-msgid "New Tab"
-msgstr "Jauna cilne"
-
-#: src/help-overlay.ui:56
-msgctxt "shortcut window"
-msgid "Close Tab"
-msgstr "Aizvērt cilni"
-
-#: src/help-overlay.ui:62
-msgctxt "shortcut window"
-msgid "Show All Tabs"
-msgstr "Rādīt visas cilnes"
-
-#: src/help-overlay.ui:68
-msgctxt "shortcut window"
-msgid "Next Tab"
-msgstr "Nākamā cilne"
-
-#: src/help-overlay.ui:74
-msgctxt "shortcut window"
-msgid "Previous Tab"
-msgstr "Iepriekšējā cilne"
-
-#: src/help-overlay.ui:80
-msgctxt "shortcut window"
-msgid "Move Tab Right"
-msgstr "Pārvietot cilni pa labi"
-
-#: src/help-overlay.ui:86
-msgctxt "shortcut window"
-msgid "Move Tab Left"
-msgstr "Pārvietot cilni pa kreisi"
-
-#: src/help-overlay.ui:92
-msgctxt "shortcut window"
-msgid "Switch to Tab 1–9"
-msgstr "Pārslēgties uz cilni 1–9"
-
-#: src/help-overlay.ui:98
-msgctxt "shortcut window"
-msgid "Switch to Tab 10"
-msgstr "Pārslēgties uz cilni 10"
-
-#. Translators: %s is the year range
-#: src/kgx-about.c:83 src/kgx-window.c:529
-#, c-format
-msgid "© %s Zander Brown"
-msgstr "© %s Zander Brown"
-
-#: src/kgx-about.c:101
+#: src/kgx-about.c:104
 msgid "GPL 3.0 or later"
 msgstr "GPL 3.0 vai jaunāks"
 
 #. Translators: The leading # is intentional, the initial %s is the
 #. * version of KGX itself, the latter format is the VTE version
-#: src/kgx-about.c:114
+#: src/kgx-about.c:119
 #, c-format
 msgid "# KGX %s using VTE %u.%u.%u %s\n"
 msgstr "# KGX %s izmanto VTE %u.%u.%u %s\n"
 
-#: src/kgx-application.c:255
-#| msgid "Cannot use both --command and positional parameters"
+#. Translators: %s is the year range
+#: src/kgx-about.c:148
+#, c-format
+msgid "© %s Zander Brown"
+msgstr "© %s Zander Brown"
+
+#. Translators: Credit yourself here
+#: src/kgx-about.c:176
+msgid "translator-credits"
+msgstr ""
+"Rūdolfs Mazurs <rudolfs.mazurs@gmail.com>\n"
+"Rihards Priedītis"
+
+#: src/kgx-application.c:289
 msgid "Cannot use both --working-directory and positional parameters"
 msgstr "Nevar vienlaicīgi izmantot --working-directory un pozīcijas parametrus"
 
-#: src/kgx-application.c:443
+#: src/kgx-application.c:509
 msgid "Execute the argument to this option inside the terminal"
-msgstr "Izpildīt parametru šai opcijai terminālī."
+msgstr "Izpildīt šīs opcijas argumentu terminālī"
 
-#: src/kgx-application.c:444
+#: src/kgx-application.c:510
 msgid "COMMAND"
 msgstr "KOMANDA"
 
-#: src/kgx-application.c:452
+#: src/kgx-application.c:518
 msgid "Set the working directory"
-msgstr "Iestatīt termināļa darba direktoriju"
+msgstr "Iestatīt darba direktoriju"
 
 #. Translators: Placeholder of for a given directory
-#: src/kgx-application.c:454
+#: src/kgx-application.c:520
 msgid "DIRNAME"
 msgstr "DIRNOSAUKUMS"
 
-#: src/kgx-application.c:462
+#: src/kgx-application.c:528
 msgid "Wait until the child exits (TODO)"
 msgstr "Pagaidīt, līdz iziet bērna process (TODO)"
 
-#: src/kgx-application.c:471
+#: src/kgx-application.c:537
 msgid "Set the initial window title"
-msgstr "Sākotnējais loga virsraksts"
+msgstr "Iestatīt sākotnējo loga virsrakstu"
 
-#: src/kgx-application.c:472
+#: src/kgx-application.c:538
 msgid "TITLE"
 msgstr "VIRSRAKSTS"
 
-#: src/kgx-application.c:480
+#: src/kgx-application.c:546
 msgid "ADVANCED: Set the shell to launch"
-msgstr "PAPLAŠINĀTS: Iestatīt čaulu palaišanai"
+msgstr "PAPILDU: Iestatīt čaulu palaišanai"
 
-#: src/kgx-application.c:481
+#: src/kgx-application.c:547
 msgid "SHELL"
 msgstr "ČAULA"
 
-#: src/kgx-application.c:489
+#: src/kgx-application.c:555
 msgid "ADVANCED: Set the scrollback length"
-msgstr "PAPLAŠINĀTS: Iestatīt atpakaļritināšanas garumu"
+msgstr "PAPILDU: Iestatīt ritināšanas atmiņas garumu"
 
-#: src/kgx-application.c:490
+#: src/kgx-application.c:556
 msgid "LINES"
 msgstr "RINDAS"
 
-#. Translators: %s is the version string, KGX is a codename and should be left as-is
-#: src/kgx-application.c:644
+#. Translators: %s is the version string, KGX is a codename and should be left
+#. as-is
+#: src/kgx-application.c:695
 #, c-format
-#| msgid "Terminal Emulator"
 msgid "KGX %s — Terminal Emulator"
-msgstr "KGX %s — Termināļa emulatori"
+msgstr "KGX %s — termināļa emulators"
 
-#: src/kgx-application.c:650
+#: src/kgx-application.c:701
 msgid "[-e|-- COMMAND [ARGUMENT...]]"
 msgstr "[-e|-- KOMANDA [ARGUMENTS...]]"
 
@@ -223,11 +157,11 @@ msgid_plural ""
 "Some commands are still running, closing this window will kill them and may "
 "lead to unexpected outcomes"
 msgstr[0] ""
-"Komanda vēl aizvien darbojas; šī loga aizvēršana to apturēs un tas var radīt "
-"negaidītas sekas"
-msgstr[1] ""
 "Dažas komandas vēl aizvien darbojas; šī loga aizvēršana tās apturēs un tas "
 "var radīt negaidītas sekas"
+msgstr[1] ""
+"Komanda vēl aizvien darbojas; šī loga aizvēršana to apturēs un tas var radīt "
+"negaidītas sekas"
 msgstr[2] ""
 "Dažas komandas vēl aizvien darbojas; šī loga aizvēršana tās apturēs un tas "
 "var radīt negaidītas sekas"
@@ -244,11 +178,11 @@ msgid_plural ""
 "Some commands are still running, closing this tab will kill them and may "
 "lead to unexpected outcomes"
 msgstr[0] ""
-"Komanda vēl aizvien darbojas; šīs cilnes aizvēršana to apturēs un tas var "
-"radīt negaidītas sekas"
-msgstr[1] ""
 "Dažas komandas vēl aizvien darbojas; šīs cilnes aizvēršana tās apturēs un "
 "tas var radīt negaidītas sekas"
+msgstr[1] ""
+"Komanda vēl aizvien darbojas; šīs cilnes aizvēršana to apturēs un tas var "
+"radīt negaidītas sekas"
 msgstr[2] ""
 "Dažas komandas vēl aizvien darbojas; šīs cilnes aizvēršana tās apturēs un "
 "tas var radīt negaidītas sekas"
@@ -258,20 +192,65 @@ msgstr[2] ""
 msgid "Process list"
 msgstr "Procesu saraksts"
 
-#. Translators: This action dismisses the dialogue, leaving the tab/window open
+#. Translators: This action dismisses the dialogue, leaving the tab/window
+#. open
 #: src/kgx-close-dialog.c:205 src/kgx-paste-dialog.c:135
 #: src/preferences/kgx-font-picker.ui:22
 msgid "_Cancel"
 msgstr "At_celt"
 
-#. Translators: This action accepts the ‘unexpected outcomes’ and closes the tab/window
+#. Translators: This action accepts the ‘unexpected outcomes’ and closes the
+#. tab/window
 #: src/kgx-close-dialog.c:207
 msgid "C_lose"
 msgstr "_Aizvērt"
 
 #: src/kgx-colour-utils.c:58
 msgid "Color string is wrong length"
-msgstr "Krāsu virknei ir nepareizs garums"
+msgstr "Krāsas virknei ir nepareizs garums"
+
+#: src/kgx-drop-target.c:198 src/kgx-drop-target.c:250
+#: src/kgx-drop-target.c:334 src/kgx-drop-target.c:368
+#: src/kgx-drop-target.c:509
+msgctxt "toast-message"
+msgid "Drop Failed"
+msgstr "Nomešana neizdevās"
+
+#: src/kgx-drop-target.c:201 src/kgx-drop-target.c:253
+msgctxt "spad-message"
+msgid ""
+"An unexpected error occurred whilst receiving a URI list drop. Please "
+"include the following information if you report the error."
+msgstr ""
+"Saņemot nomesto URI sarakstu, radās negaidīta kļūda. Ziņojot par kļūdu, "
+"lūdzu, iekļaujiet šo informāciju."
+
+#: src/kgx-drop-target.c:337
+msgctxt "spad-message"
+msgid ""
+"An unexpected error occurred whilst receiving a file list drop. Please "
+"include the following information if you report the error."
+msgstr ""
+"Saņemot nomesto datņu sarakstu, radās negaidīta kļūda. Ziņojot par kļūdu, "
+"lūdzu, iekļaujiet šo informāciju."
+
+#: src/kgx-drop-target.c:371
+msgctxt "spad-message"
+msgid ""
+"An unexpected error occurred whilst receiving a text drop. Please include "
+"the following information if you report the error."
+msgstr ""
+"Saņemot nomesto tekstu, radās negaidīta kļūda. Ziņojot par kļūdu, lūdzu, "
+"iekļaujiet šo informāciju."
+
+#: src/kgx-drop-target.c:512
+msgctxt "spad-message"
+msgid ""
+"An unexpected value was received. Please include the following information "
+"if you report the error."
+msgstr ""
+"Tika saņemta negaidīta vērtība. Ziņojot par kļūdu, lūdzu, iekļaujiet šo "
+"informāciju."
 
 #: src/kgx-livery-manager.c:193
 msgctxt "livery-name"
@@ -279,26 +258,34 @@ msgid "Linux"
 msgstr "Linux"
 
 #: src/kgx-livery-manager.c:230
-#| msgctxt "shortcut window"
-#| msgid "Terminal"
 msgctxt "livery-name"
 msgid "XTerm"
 msgstr "XTerm"
 
+#. Translators: columns by rows, describing terminal size
+#: src/kgx-pages.c:298
+#, c-format
+msgid "%i by %i"
+msgstr "%i × %i"
+
+#: src/kgx-pages.c:299
+#, c-format
+msgid "%i columns %i rows"
+msgstr "%i kolonnas, %i rindas"
+
 #. Translators: %i is, from the users perspective, a random number.
 #. * this string will only be seen when the running program has
 #. * failed to set a title, and exists purely to avoid blank tabs
-#.
-#: src/kgx-pages.c:471
+#: src/kgx-pages.c:513
 #, c-format
 msgid "Tab %i"
 msgstr "Cilne %i"
 
-#: src/kgx-pages.ui:90
+#: src/kgx-pages.ui:101
 msgid "_Detach Tab"
-msgstr "_Atvienot cilni"
+msgstr "_Atdalīt cilni"
 
-#: src/kgx-pages.ui:96
+#: src/kgx-pages.ui:107 src/kgx-spad.c:203 src/kgx-spad.c:372
 msgid "_Close"
 msgstr "_Aizvērt"
 
@@ -314,51 +301,176 @@ msgstr ""
 
 #: src/kgx-paste-dialog.c:129
 msgid "You are pasting a command that runs as an administrator"
-msgstr "Jūs ielīmējāt komandu, kas tiek darbināta caur administratoru"
+msgstr "Jūs ielīmējat komandu, kas darbosies ar administratora tiesībām"
 
 #: src/kgx-paste-dialog.c:136 src/kgx-terminal.ui:24
 msgid "_Paste"
 msgstr "_Ielīmēt"
 
-#: src/kgx-process.c:192
+#: src/kgx-process.c:196
 #, c-format
 msgid "Process %d"
-msgstr "Apstrādāt %d"
+msgstr "Process %d"
 
-#. Translators: <b> </b> marks the text as bold, ensure they are matched please!
-#: src/kgx-simple-tab.c:169
+#. Translators: <b> </b> marks the text as bold, ensure they are matched
+#. please!
+#: src/kgx-simple-tab.c:170
 #, c-format
 msgid "<b>Failed to start</b> — %s"
 msgstr "<b>Neizdevās startēt</b> — %s"
 
-#. Translators: <b> </b> marks the text as bold, ensure they are matched please!
-#: src/kgx-tab.c:814
+#: src/kgx-spad.c:194
+msgid "Unable To Open"
+msgstr "Nevar atvērt"
+
+#: src/kgx-spad.c:197
+#, c-format
+msgid ""
+"Opening ‘<a href=\"%s\">%s</a>’ failed:\n"
+"%s"
+msgstr ""
+"Neizdevās atvērt „<a href=\"%s\">%s</a>”:\n"
+"%s"
+
+#: src/kgx-spad.c:339 src/kgx-spad.ui:4
+msgid "Error Details"
+msgstr "Kļūdas informācija"
+
+#: src/kgx-spad.ui:23
+msgid "Error Message"
+msgstr "Kļūdas ziņojums"
+
+#: src/kgx-spad.ui:35
+msgid "Copy Error Message"
+msgstr "Kopēt kļūdas ziņojumu"
+
+#: src/kgx-spad.ui:104
+msgid "Report _Issue"
+msgstr "Ziņot par _problēmu"
+
+#: src/kgx-tab.c:597
+msgctxt "toast-button"
+msgid "_Details"
+msgstr "_Sīkāka informācija"
+
+#. Translators: <b> </b> marks the text as bold, ensure they are matched
+#. please!
+#: src/kgx-tab.c:889
 #, c-format
 msgid "<b>Read Only</b> — Command exited with code %i"
 msgstr "<b>Tikai lasāms</b> — Komanda beidza darbu ar kodu %i"
 
-#. Translators: <b> </b> marks the text as bold, ensure they are matched please!
-#: src/kgx-tab.c:822
+#. Translators: <b> </b> marks the text as bold, ensure they are matched
+#. please!
+#: src/kgx-tab.c:897
 msgid "<b>Read Only</b> — Command exited"
 msgstr "<b>Tikai lasāms</b> — Komanda beidza darbu"
 
-#: src/kgx-tab.c:842
+#: src/kgx-tab.c:917
 msgid "Command completed"
 msgstr "Komanda izpildīta"
 
-#: src/kgx-tab.ui:40
+#: src/kgx-tab.ui:42
 msgid "Find text"
 msgstr "Meklēt tekstu"
 
-#: src/kgx-tab.ui:51
+#: src/kgx-tab.ui:70
 msgid "Previous Match"
 msgstr "Iepriekšējā atbilsme"
 
-#: src/kgx-tab.ui:59
+#: src/kgx-tab.ui:78
 msgid "Next Match"
 msgstr "Nākamā atbilsme"
 
-#: src/kgx-terminal.c:508
+#. Translators: The user ctrl-clicked, or used ‘Open Link’, on a URI that,
+#. *              for whatever reason, we were unable to open.
+#: src/kgx-terminal.c:39
+msgctxt "toast-message"
+msgid "Couldn't Open Link"
+msgstr "Nevarēja atvērt saiti"
+
+#: src/kgx-terminal.c:362
+#, c-format
+msgctxt "spad-message"
+msgid ""
+"The link “<a href=\"%s\">%s</a>” uses the protocol “%s”, for which no apps "
+"are installed."
+msgstr ""
+"Saite „<a href=\"%s\">%s</a>” izmanto protokolu „%s”, kuram nav instalēta "
+"neviena lietotne."
+
+#: src/kgx-terminal.c:375
+#, c-format
+msgctxt "spad-message"
+msgid ""
+"An unexpected error occurred whilst opening the link “<a href=\"%s\">%s</"
+"a>”. Please include the following information if you report the error."
+msgstr ""
+"Atverot saiti „<a href=\"%s\">%s</a>”, radās negaidīta kļūda. Ziņojot par "
+"kļūdu, lūdzu, iekļaujiet šo informāciju."
+
+#: src/kgx-terminal.c:423
+#, c-format
+msgctxt "spad-message"
+msgid "The link “<a href=\"%s\">%s</a>” is malformed."
+msgstr "Saite „<a href=\"%s\">%s</a>” ir nepareizi noformēta."
+
+#: src/kgx-terminal.c:442
+#, c-format
+msgctxt "spad-message"
+msgid ""
+"The link “<a href=\"%s\">%s</a>” points to a location on a different "
+"device.\n"
+"\n"
+"This device is “%s” and the location is on “%s”."
+msgstr ""
+"Saite „<a href=\"%s\">%s</a>” norāda uz vietu citā ierīcē.\n"
+"\n"
+"Šī ierīce ir „%s”, bet vieta atrodas ierīcē „%s”."
+
+#: src/kgx-terminal.c:513
+msgctxt "toast-message"
+msgid "Couldn't Paste Text"
+msgstr "Nevarēja ielīmēt tekstu"
+
+#: src/kgx-terminal.c:516
+msgctxt "spad-message"
+msgid ""
+"An unexpected error occurred whilst reading the clipboard. Please include "
+"the following information if you report the error."
+msgstr ""
+"Nolasot starpliktuvi, radās negaidīta kļūda. Ziņojot par kļūdu, lūdzu, "
+"iekļaujiet šo informāciju."
+
+#: src/kgx-terminal.c:577
+msgctxt "toast-message"
+msgid "Couldn't Show File"
+msgstr "Nevarēja parādīt datni"
+
+#: src/kgx-terminal.c:580
+msgctxt "spad-message"
+msgid ""
+"An unexpected error occurred whilst showing the file. Please include the "
+"following information if you report the error."
+msgstr ""
+"Rādot datni, radās negaidīta kļūda. Ziņojot par kļūdu, lūdzu, iekļaujiet šo "
+"informāciju."
+
+#: src/kgx-terminal.c:601
+msgctxt "toast-message"
+msgid "Couldn't Open Folder"
+msgstr "Nevarēja atvērt mapi"
+
+#: src/kgx-terminal.c:604
+msgctxt "spad-message"
+msgid ""
+"An unexpected error occurred whilst opening the folder. Please include the "
+"following information if you report the error."
+msgstr ""
+"Atverot mapi, radās negaidīta kļūda. Ziņojot par kļūdu, lūdzu, iekļaujiet šo "
+"informāciju."
+
+#: src/kgx-terminal.c:698
 #, c-format
 msgid ""
 "Ctrl-click to open:\n"
@@ -367,53 +479,66 @@ msgstr ""
 "Ctrl-klikšķis, lai atvērtu:\n"
 "%s"
 
+#: src/kgx-terminal.c:1009
+msgctxt "toast-message"
+msgid "Couldn't Paste"
+msgstr "Nevarēja ielīmēt"
+
+#: src/kgx-terminal.c:1012
+msgctxt "spad-message"
+msgid ""
+"An unexpected error occurred whilst processing the clipboard. Please include "
+"the following information if you report the error."
+msgstr ""
+"Apstrādājot starpliktuvi, radās negaidīta kļūda. Ziņojot par kļūdu, lūdzu, "
+"iekļaujiet šo informāciju."
+
 #: src/kgx-terminal.ui:7
 msgid "_Open Link"
 msgstr "_Atvērt saiti"
 
 #: src/kgx-terminal.ui:12
-msgid "Copy _Link"
-msgstr "Kopēt _saiti"
+msgid "Copy _Link Address"
+msgstr "Kopēt _saites adresi"
 
 #: src/kgx-terminal.ui:19
 msgid "_Copy"
 msgstr "_Kopēt"
 
-#: src/kgx-terminal.ui:29
+#: src/kgx-terminal.ui:28
 msgid "_Select All"
 msgstr "Atla_sīt visu"
 
-#: src/kgx-terminal.ui:36
-msgid "Show in _Files"
-msgstr "Rādīt _Datņu lietotnē"
+#: src/kgx-terminal.ui:35 src/kgx-window.ui:285
+msgid "Leave _Fullscreen"
+msgstr "Iziet no _pilnekrāna"
 
-#: src/kgx-theme-switcher.ui:16
+#: src/kgx-terminal.ui:42
+msgid "Show in _Files"
+msgstr "Rādīt lietotnē „_Datnes”"
+
+#: src/kgx-theme-switcher.ui:24
 msgid "Follow System Style"
 msgstr "Sekot sistēmas stilam"
 
-#: src/kgx-theme-switcher.ui:44
+#: src/kgx-theme-switcher.ui:52
 msgid "Light Style"
 msgstr "Gaišais stils"
 
-#: src/kgx-theme-switcher.ui:71
+#: src/kgx-theme-switcher.ui:79
 msgid "Dark Style"
 msgstr "Tumšais stils"
 
 #. Translators: ‘command’ is the argument name, and shouldn't be translated
-#: src/kgx-utils.c:113
+#: src/kgx-utils.c:114
 msgid "Missing argument for --command"
 msgstr "--command trūkst argumenta"
 
-#: src/kgx-utils.c:128
+#: src/kgx-utils.c:129
 msgid "Cannot use both --command and positional parameters"
 msgstr "Nevar vienlaicīgi izmantot --command un pozīcijas parametrus"
 
-#. Translators: Credit yourself here
-#: src/kgx-window.c:541
-msgid "translator-credits"
-msgstr "Rūdolfs Mazurs <rudolfs.mazurs@gmail.com>"
-
-#: src/kgx-window.ui:17
+#: src/kgx-window.ui:17 src/kgx-window.ui:274
 msgid "_New Window"
 msgstr "Jau_ns logs"
 
@@ -421,35 +546,43 @@ msgstr "Jau_ns logs"
 msgid "_Show All Tabs"
 msgstr "Rādīt vi_sas cilnes"
 
-#: src/kgx-window.ui:30
+#: src/kgx-window.ui:28 src/kgx-window.ui:280
+msgid "_Fullscreen"
+msgstr "_Pilnekrāns"
+
+#: src/kgx-window.ui:35
 msgid "_Preferences"
 msgstr "_Iestatījumi"
 
-#: src/kgx-window.ui:34
+#: src/kgx-window.ui:39
 msgid "_Keyboard Shortcuts"
-msgstr "_Tastatūras īsinājumtaustiņi"
+msgstr "_Tastatūras saīsnes"
 
-#: src/kgx-window.ui:38
+#: src/kgx-window.ui:43
 msgid "_About Console"
 msgstr "P_ar Konsoli"
 
-#: src/kgx-window.ui:88
+#: src/kgx-window.ui:148
 msgid "Find in Terminal"
 msgstr "Meklēt terminālī"
 
-#: src/kgx-window.ui:95
+#: src/kgx-window.ui:160
+msgid "Leave Fullscreen"
+msgstr "Iziet no pilnekrāna"
+
+#: src/kgx-window.ui:167
 msgid "Main Menu"
 msgstr "Galvenā izvēlne"
 
-#: src/kgx-window.ui:113
+#: src/kgx-window.ui:185
 msgid "Shrink Text"
 msgstr "Samazināt tekstu"
 
-#: src/kgx-window.ui:124
+#: src/kgx-window.ui:196
 msgid "Reset Size"
-msgstr "Atstatīt izmēru"
+msgstr "Atiestatīt izmēru"
 
-#: src/kgx-window.ui:148
+#: src/kgx-window.ui:220
 msgid "Enlarge Text"
 msgstr "Palielināt tekstu"
 
@@ -467,17 +600,17 @@ msgstr "Fonta nosaukums"
 
 #: src/preferences/kgx-font-picker.ui:133
 msgid "Font Family"
-msgstr "Fontu saime"
+msgstr "Fonta saime"
 
 #: src/preferences/kgx-font-picker.ui:158
 msgid "Font Preview"
-msgstr "Fontu priekšskatījums"
+msgstr "Fonta priekšskatījums"
 
 #: src/preferences/kgx-font-picker.ui:179
 msgid "Font Size"
-msgstr "Fontu izmērs"
+msgstr "Fonta izmērs"
 
-#: src/preferences/kgx-preferences-window.c:125
+#: src/preferences/kgx-preferences-window.c:126
 msgid "No Font Set"
 msgstr "Nav iestatīts fonts"
 
@@ -491,45 +624,126 @@ msgstr "Fonts"
 
 #: src/preferences/kgx-preferences-window.ui:13
 msgid "Use _System Default"
-msgstr "Lietot _sistēmas noklusējuma"
+msgstr "Lietot _sistēmas noklusējumu"
 
 #: src/preferences/kgx-preferences-window.ui:19
 msgid "Custom _Font"
 msgstr "Pielāgots _fonts"
 
-#: src/preferences/kgx-preferences-window.ui:63
-msgid "Behaviour"
+#: src/preferences/kgx-preferences-window.ui:61
+msgid "Behavior"
 msgstr "Uzvedība"
 
-#: src/preferences/kgx-preferences-window.ui:66
+#: src/preferences/kgx-preferences-window.ui:64
 msgid "_Unlimited Scrollback"
-msgstr "_Neierobežota ritināšana"
+msgstr "_Neierobežota ritināšanas atmiņa"
 
-#: src/preferences/kgx-preferences-window.ui:72
+#: src/preferences/kgx-preferences-window.ui:70
 msgid "_Scrollback Lines"
-msgstr "Atritināšana_s rindas"
+msgstr "_Ritināšanas atmiņas rindas"
 
-#: src/preferences/kgx-preferences-window.ui:92
+#: src/preferences/kgx-preferences-window.ui:90
 msgid "Terminal Bell"
 msgstr "Termināļa zvans"
 
-#: src/preferences/kgx-preferences-window.ui:95
+#: src/preferences/kgx-preferences-window.ui:91
+msgid "Control how alerts are indicated"
+msgstr "Kontrolēt, kā tiek norādīti brīdinājumi"
+
+#: src/preferences/kgx-preferences-window.ui:94
 msgid "Play _Sound"
 msgstr "Atskaņot _skaņu"
 
-#: src/preferences/kgx-preferences-window.ui:101
+#: src/preferences/kgx-preferences-window.ui:100
 msgid "_Visual Effects"
-msgstr "_Vizuāli efekti"
+msgstr "_Vizuālie efekti"
 
-#~ msgid "King’s Cross"
-#~ msgstr "King’s Cross"
+#: src/shortcuts-dialog.ui:7
+msgctxt "shortcut window"
+msgid "Application"
+msgstr "Lietotne"
 
-#~ msgid "Use Light Colors"
-#~ msgstr "Lietot gaišas krāsas"
+#: src/shortcuts-dialog.ui:10
+msgctxt "shortcut window"
+msgid "New Window"
+msgstr "Jauns logs"
 
-#~ msgid "Use Dark Colors"
-#~ msgstr "Lietot tumšas krāsas"
+#: src/shortcuts-dialog.ui:18
+msgctxt "shortcut window"
+msgid "Terminal"
+msgstr "Terminālis"
 
-#~ msgid "View Open Tabs"
-#~ msgstr "Skatīt atvērtās cilnes"
+#: src/shortcuts-dialog.ui:21
+msgctxt "shortcut window"
+msgid "Find"
+msgstr "Meklēt"
 
+#: src/shortcuts-dialog.ui:27
+msgctxt "shortcut window"
+msgid "Copy"
+msgstr "Kopēt"
+
+#: src/shortcuts-dialog.ui:33
+msgctxt "shortcut window"
+msgid "Paste"
+msgstr "Ielīmēt"
+
+#: src/shortcuts-dialog.ui:41
+msgctxt "shortcut window"
+msgid "Tabs"
+msgstr "Cilnes"
+
+#: src/shortcuts-dialog.ui:44
+msgctxt "shortcut window"
+msgid "New Tab"
+msgstr "Jauna cilne"
+
+#: src/shortcuts-dialog.ui:50
+msgctxt "shortcut window"
+msgid "Close Tab"
+msgstr "Aizvērt cilni"
+
+#: src/shortcuts-dialog.ui:56
+msgctxt "shortcut window"
+msgid "Show All Tabs"
+msgstr "Rādīt visas cilnes"
+
+#: src/shortcuts-dialog.ui:62
+msgctxt "shortcut window"
+msgid "Next Tab"
+msgstr "Nākamā cilne"
+
+#: src/shortcuts-dialog.ui:68
+msgctxt "shortcut window"
+msgid "Previous Tab"
+msgstr "Iepriekšējā cilne"
+
+#: src/shortcuts-dialog.ui:74 src/shortcuts-dialog.ui:95
+msgctxt "shortcut window"
+msgid "Move Tab Left"
+msgstr "Pārvietot cilni pa kreisi"
+
+#: src/shortcuts-dialog.ui:81 src/shortcuts-dialog.ui:88
+msgctxt "shortcut window"
+msgid "Move Tab Right"
+msgstr "Pārvietot cilni pa labi"
+
+#: src/shortcuts-dialog.ui:102
+msgctxt "shortcut window"
+msgid "Switch to Tab 1–9"
+msgstr "Pārslēgties uz cilni 1–9"
+
+#: src/shortcuts-dialog.ui:108
+msgctxt "shortcut window"
+msgid "Switch to Tab 10"
+msgstr "Pārslēgties uz cilni 10"
+
+#: src/shortcuts-dialog.ui:116
+msgctxt "shortcut window"
+msgid "Window"
+msgstr "Logs"
+
+#: src/shortcuts-dialog.ui:119
+msgctxt "shortcut window"
+msgid "Fullscreen"
+msgstr "Pilnekrāns"
