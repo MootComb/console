@@ -129,7 +129,7 @@ jobs:
             -Dglib_debug=disabled \
             -Dintrospection=disabled
           meson compile -C _build
-          sudo meson install -C _build
+          sudo "$HOME/.local/bin/meson" install -C _build
           sudo ldconfig
           echo "PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:${PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
           echo "LD_LIBRARY_PATH=/usr/local/lib:${LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
@@ -142,7 +142,7 @@ jobs:
           cd gtk-4.22.4
           meson setup _build --prefix=/usr/local --buildtype=release
           meson compile -C _build
-          sudo meson install -C _build
+          sudo "$HOME/.local/bin/meson" install -C _build
           sudo ldconfig
           echo "PKG_CONFIG_PATH=/usr/local/lib/x86_64-linux-gnu/pkgconfig:${PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
           echo "LD_LIBRARY_PATH=/usr/local/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
