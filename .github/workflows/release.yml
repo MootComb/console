@@ -108,6 +108,32 @@ jobs:
           python3 -m pip install --user --break-system-packages meson
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
+      - name: Build GLib 2.88 from source
+        run: |
+          cd /tmp
+          wget -q https://download.gnome.org/sources/glib/2.88/glib-2.88.3.tar.xz
+          tar -xf glib-2.88.3.tar.xz
+          cd glib-2.88.3
+          meson setup _build \
+            --prefix=/usr/local \
+            --libdir=lib \
+            --buildtype=release \
+            --wrap-mode=nofallback \
+            --force-fallback-for=pcre2 \
+            -Dlibmount=disabled \
+            -Dselinux=disabled \
+            -Dsysprof=disabled \
+            -Dman-pages=disabled \
+            -Ddocumentation=false \
+            -Dtests=false \
+            -Dglib_debug=disabled \
+            -Dintrospection=disabled
+          meson compile -C _build
+          sudo meson install -C _build
+          sudo ldconfig
+          echo "PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:${PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=/usr/local/lib:${LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
+
       - name: Build GTK 4.22 from source
         run: |
           cd /tmp
@@ -143,6 +169,7 @@ jobs:
           g++ --version
           c++ --version
           msgfmt --version || true
+          pkg-config --modversion glib-2.0 || true
           pkg-config --modversion gtk4 || true
           pkg-config --modversion libadwaita-1 || true
           pkg-config --modversion vte-2.91-gtk4 || true
