@@ -56,6 +56,7 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             build-essential \
+            g++-14 \
             pkg-config \
             ninja-build \
             python3-pip \
@@ -72,6 +73,8 @@ jobs:
             gsettings-desktop-schemas \
             gsettings-desktop-schemas-dev \
             desktop-file-utils
+          sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-14 100
+          sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-14 100
           sudo rm -rf /var/lib/apt/lists/*
 
       - name: Create gsettings-desktop-schemas.pc if missing
