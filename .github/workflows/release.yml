@@ -180,6 +180,19 @@ jobs:
           echo "PKG_CONFIG_PATH=/usr/local/lib/x86_64-linux-gnu/pkgconfig:/usr/local/lib/pkgconfig:${PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
           echo "LD_LIBRARY_PATH=/usr/local/lib/x86_64-linux-gnu:/usr/local/lib:${LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
 
+      - name: Build libadwaita 1.9 from source
+        run: |
+          cd /tmp
+          wget -q https://download.gnome.org/sources/libadwaita/1.9/libadwaita-1.9.0.tar.xz
+          tar -xf libadwaita-1.9.0.tar.xz
+          cd libadwaita-1.9.0
+          meson setup _build --prefix=/usr/local --buildtype=release
+          meson compile -C _build
+          sudo meson install -C _build
+          sudo ldconfig
+          echo "PKG_CONFIG_PATH=/usr/local/lib/x86_64-linux-gnu/pkgconfig:/usr/local/lib/pkgconfig:${PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=/usr/local/lib/x86_64-linux-gnu:/usr/local/lib:${LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
+
       - name: Create gsettings-desktop-schemas.pc if missing
         run: |
           if ! pkg-config --exists gsettings-desktop-schemas; then
