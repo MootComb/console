@@ -96,6 +96,8 @@ jobs:
             libsysprof-capture-4-dev \
             libjson-glib-dev \
             libvulkan-dev \
+            libfreetype6-dev \
+            libthai-dev \
             wayland-protocols \
             gobject-introspection
           sudo update-alternatives --install /usr/bin/gcc gcc /usr/bin/gcc-14 100
@@ -134,6 +136,30 @@ jobs:
           echo "PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:${PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
           echo "LD_LIBRARY_PATH=/usr/local/lib:${LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
 
+      - name: Build HarfBuzz 11 from source
+        run: |
+          cd /tmp
+          wget -q https://github.com/harfbuzz/harfbuzz/releases/download/11.0.0/harfbuzz-11.0.0.tar.xz
+          tar -xf harfbuzz-11.0.0.tar.xz
+          cd harfbuzz-11.0.0
+          meson setup _build --prefix=/usr/local --buildtype=release
+          meson compile -C _build
+          sudo meson install -C _build
+          sudo ldconfig
+
+      - name: Build Pango 1.56 from source
+        run: |
+          cd /tmp
+          wget -q https://download.gnome.org/sources/pango/1.56/pango-1.56.4.tar.xz
+          tar -xf pango-1.56.4.tar.xz
+          cd pango-1.56.4
+          meson setup _build --prefix=/usr/local --buildtype=release
+          meson compile -C _build
+          sudo meson install -C _build
+          sudo ldconfig
+          echo "PKG_CONFIG_PATH=/usr/local/lib/x86_64-linux-gnu/pkgconfig:/usr/local/lib/pkgconfig:${PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=/usr/local/lib/x86_64-linux-gnu:/usr/local/lib:${LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
+
       - name: Build GTK 4.22 from source
         run: |
           cd /tmp
@@ -144,8 +170,8 @@ jobs:
           meson compile -C _build
           sudo meson install -C _build
           sudo ldconfig
-          echo "PKG_CONFIG_PATH=/usr/local/lib/x86_64-linux-gnu/pkgconfig:${PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
-          echo "LD_LIBRARY_PATH=/usr/local/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
+          echo "PKG_CONFIG_PATH=/usr/local/lib/x86_64-linux-gnu/pkgconfig:/usr/local/lib/pkgconfig:${PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=/usr/local/lib/x86_64-linux-gnu:/usr/local/lib:${LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
 
       - name: Create gsettings-desktop-schemas.pc if missing
         run: |
@@ -170,6 +196,8 @@ jobs:
           c++ --version
           msgfmt --version || true
           pkg-config --modversion glib-2.0 || true
+          pkg-config --modversion harfbuzz || true
+          pkg-config --modversion pango || true
           pkg-config --modversion gtk4 || true
           pkg-config --modversion libadwaita-1 || true
           pkg-config --modversion vte-2.91-gtk4 || true
