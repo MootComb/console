@@ -103,10 +103,10 @@ jobs:
           sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-14 100
           sudo rm -rf /var/lib/apt/lists/*
 
-      - name: Install Meson (pip)
+      - name: Install Meson (pip, system-wide)
         run: |
-          python3 -m pip install --user --break-system-packages meson
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          pip uninstall meson -y 2>/dev/null || true
+          sudo pip3 install meson --break-system-packages
 
       - name: Build GLib 2.88 from source
         run: |
@@ -129,7 +129,7 @@ jobs:
             -Dglib_debug=disabled \
             -Dintrospection=disabled
           meson compile -C _build
-          sudo "$HOME/.local/bin/meson" install -C _build
+          sudo meson install -C _build
           sudo ldconfig
           echo "PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:${PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
           echo "LD_LIBRARY_PATH=/usr/local/lib:${LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
@@ -142,7 +142,7 @@ jobs:
           cd gtk-4.22.4
           meson setup _build --prefix=/usr/local --buildtype=release
           meson compile -C _build
-          sudo "$HOME/.local/bin/meson" install -C _build
+          sudo meson install -C _build
           sudo ldconfig
           echo "PKG_CONFIG_PATH=/usr/local/lib/x86_64-linux-gnu/pkgconfig:${PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
           echo "LD_LIBRARY_PATH=/usr/local/lib/x86_64-linux-gnu:${LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
