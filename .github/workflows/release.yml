@@ -106,6 +106,12 @@ jobs:
           sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-14 100
           sudo rm -rf /var/lib/apt/lists/*
 
+      - name: Add glslc to PATH
+        run: |
+          GLSLCDIR=$(dirname "$(dpkg -L glslang-tools | grep '/glslc$' | head -n1)")
+          echo "Found glslc in: ${GLSLCDIR}"
+          echo "${GLSLCDIR}" >> "$GITHUB_PATH"
+
       - name: Install Meson (pip, system-wide)
         run: |
           pip uninstall meson -y 2>/dev/null || true
@@ -200,6 +206,9 @@ jobs:
           g++ --version
           c++ --version
           msgfmt --version || true
+          which glslc || true
+          glslc --version || true
+          dpkg -L glslang-tools | grep glslc || true
           pkg-config --modversion glib-2.0 || true
           pkg-config --modversion harfbuzz || true
           pkg-config --modversion pango || true
