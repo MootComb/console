@@ -108,6 +108,13 @@ jobs:
           sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-14 100
           sudo rm -rf /var/lib/apt/lists/*
 
+      - name: Configure ldconfig for /usr/local
+        run: |
+          MULTIARCH=$(dpkg-architecture -qDEB_HOST_MULTIARCH)
+          echo "/usr/local/lib" | sudo tee /etc/ld.so.conf.d/local.conf
+          echo "/usr/local/lib/${MULTIARCH}" | sudo tee -a /etc/ld.so.conf.d/local.conf
+          sudo ldconfig
+
       - name: Install Meson (pip, system-wide)
         run: |
           pip uninstall meson -y 2>/dev/null || true
@@ -136,8 +143,9 @@ jobs:
           meson compile -C _build
           sudo meson install -C _build
           sudo ldconfig
+          MULTIARCH=$(dpkg-architecture -qDEB_HOST_MULTIARCH)
           echo "PKG_CONFIG_PATH=/usr/local/lib/pkgconfig:${PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
-          echo "LD_LIBRARY_PATH=/usr/local/lib:${LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=/usr/local/lib/${MULTIARCH}:/usr/local/lib:${LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
 
       - name: Build HarfBuzz 11 from source
         run: |
@@ -160,8 +168,9 @@ jobs:
           meson compile -C _build
           sudo meson install -C _build
           sudo ldconfig
-          echo "PKG_CONFIG_PATH=/usr/local/lib/x86_64-linux-gnu/pkgconfig:/usr/local/lib/pkgconfig:${PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
-          echo "LD_LIBRARY_PATH=/usr/local/lib/x86_64-linux-gnu:/usr/local/lib:${LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
+          MULTIARCH=$(dpkg-architecture -qDEB_HOST_MULTIARCH)
+          echo "PKG_CONFIG_PATH=/usr/local/lib/${MULTIARCH}/pkgconfig:/usr/local/lib/pkgconfig:${PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=/usr/local/lib/${MULTIARCH}:/usr/local/lib:${LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
 
       - name: Build GTK 4.22 from source
         run: |
@@ -178,8 +187,9 @@ jobs:
           meson compile -C _build
           sudo meson install -C _build
           sudo ldconfig
-          echo "PKG_CONFIG_PATH=/usr/local/lib/x86_64-linux-gnu/pkgconfig:/usr/local/lib/pkgconfig:${PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
-          echo "LD_LIBRARY_PATH=/usr/local/lib/x86_64-linux-gnu:/usr/local/lib:${LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
+          MULTIARCH=$(dpkg-architecture -qDEB_HOST_MULTIARCH)
+          echo "PKG_CONFIG_PATH=/usr/local/lib/${MULTIARCH}/pkgconfig:/usr/local/lib/pkgconfig:${PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=/usr/local/lib/${MULTIARCH}:/usr/local/lib:${LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
 
       - name: Build libadwaita 1.9 from source
         run: |
@@ -194,8 +204,14 @@ jobs:
           meson compile -C _build
           sudo meson install -C _build
           sudo ldconfig
-          echo "PKG_CONFIG_PATH=/usr/local/lib/x86_64-linux-gnu/pkgconfig:/usr/local/lib/pkgconfig:${PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
-          echo "LD_LIBRARY_PATH=/usr/local/lib/x86_64-linux-gnu:/usr/local/lib:${LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
+          MULTIARCH=$(dpkg-architecture -qDEB_HOST_MULTIARCH)
+          echo "PKG_CONFIG_PATH=/usr/local/lib/${MULTIARCH}/pkgconfig:/usr/local/lib/pkgconfig:${PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
+          echo "LD_LIBRARY_PATH=/usr/local/lib/${MULTIARCH}:/usr/local/lib:${LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
+
+      - name: Verify glib-compile-schemas uses new GLib
+        run: |
+          ldd /usr/local/bin/glib-compile-schemas | grep glib || true
+          /usr/local/bin/glib-compile-schemas --version || true
 
       - name: Create gsettings-desktop-schemas.pc if missing
         run: |
