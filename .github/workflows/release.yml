@@ -166,7 +166,15 @@ jobs:
           wget -q https://download.gnome.org/sources/gtk/4.22/gtk-4.22.4.tar.xz
           tar -xf gtk-4.22.4.tar.xz
           cd gtk-4.22.4
-          meson setup _build --prefix=/usr/local --buildtype=release
+          meson setup _build \
+            --prefix=/usr/local \
+            --buildtype=release \
+            -Dmedia-gstreamer=disabled \
+            -Dintrospection=disabled \
+            -Ddocs=false \
+            -Dtests=false \
+            -Ddemos=false \
+            -Dexamples=false
           meson compile -C _build
           sudo meson install -C _build
           sudo ldconfig
