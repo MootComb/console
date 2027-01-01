@@ -103,6 +103,11 @@ jobs:
           sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-14 100
           sudo rm -rf /var/lib/apt/lists/*
 
+      - name: Install Meson (pip)
+        run: |
+          python3 -m pip install --user --break-system-packages meson
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
       - name: Build GTK 4.22 from source
         run: |
           cd /tmp
@@ -129,11 +134,6 @@ jobs:
           Version: ${VERSION}
           EOF
           fi
-
-      - name: Install Meson (pip)
-        run: |
-          python3 -m pip install --user --break-system-packages meson
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
 
       - name: Show versions
         run: |
