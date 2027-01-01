@@ -64,6 +64,7 @@ jobs:
             gettext \
             glslang-tools \
             glslc \
+            valac \
             libglib2.0-dev \
             libgtk-4-dev \
             libadwaita-1-dev \
