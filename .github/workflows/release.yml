@@ -170,11 +170,7 @@ jobs:
             --prefix=/usr/local \
             --buildtype=release \
             -Dmedia-gstreamer=disabled \
-            -Dintrospection=disabled \
-            -Ddocs=false \
-            -Dtests=false \
-            -Ddemos=false \
-            -Dexamples=false
+            -Dintrospection=disabled
           meson compile -C _build
           sudo meson install -C _build
           sudo ldconfig
