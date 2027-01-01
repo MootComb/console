@@ -63,7 +63,7 @@ jobs:
             python3-pip \
             gettext \
             glslang-tools \
-            shaderc \
+            glslc \
             libglib2.0-dev \
             libgtk-4-dev \
             libadwaita-1-dev \
@@ -106,12 +106,6 @@ jobs:
           sudo update-alternatives --install /usr/bin/g++ g++ /usr/bin/g++-14 100
           sudo update-alternatives --install /usr/bin/c++ c++ /usr/bin/g++-14 100
           sudo rm -rf /var/lib/apt/lists/*
-
-      - name: Add glslc to PATH
-        run: |
-          GLSLCDIR=$(dirname "$(dpkg -L glslang-tools shaderc 2>/dev/null | grep '/glslc$' | head -n1)")
-          echo "Found glslc in: ${GLSLCDIR}"
-          echo "${GLSLCDIR}" >> "$GITHUB_PATH"
 
       - name: Install Meson (pip, system-wide)
         run: |
@@ -210,7 +204,6 @@ jobs:
           msgfmt --version || true
           which glslc || true
           glslc --version || true
-          dpkg -L glslang-tools shaderc 2>/dev/null | grep glslc || true
           pkg-config --modversion glib-2.0 || true
           pkg-config --modversion harfbuzz || true
           pkg-config --modversion pango || true
