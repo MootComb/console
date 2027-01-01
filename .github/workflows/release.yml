@@ -65,6 +65,7 @@ jobs:
             glslang-tools \
             glslc \
             valac \
+            patchelf \
             libglib2.0-dev \
             libgtk-4-dev \
             libadwaita-1-dev \
@@ -172,6 +173,13 @@ jobs:
           echo "PKG_CONFIG_PATH=/usr/local/lib/${MULTIARCH}/pkgconfig:/usr/local/lib/pkgconfig:${PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
           echo "LD_LIBRARY_PATH=/usr/local/lib/${MULTIARCH}:/usr/local/lib:${LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
 
+      - name: Fix RPATH for glib-compile-schemas
+        run: |
+          MULTIARCH=$(dpkg-architecture -qDEB_HOST_MULTIARCH)
+          sudo patchelf --set-rpath "/usr/local/lib/${MULTIARCH}:/usr/local/lib" /usr/local/bin/glib-compile-schemas
+          ldd /usr/local/bin/glib-compile-schemas | grep glib || true
+          /usr/local/bin/glib-compile-schemas --version || true
+
       - name: Build GTK 4.22 from source
         run: |
           cd /tmp
@@ -207,11 +215,6 @@ jobs:
           MULTIARCH=$(dpkg-architecture -qDEB_HOST_MULTIARCH)
           echo "PKG_CONFIG_PATH=/usr/local/lib/${MULTIARCH}/pkgconfig:/usr/local/lib/pkgconfig:${PKG_CONFIG_PATH}" >> "$GITHUB_ENV"
           echo "LD_LIBRARY_PATH=/usr/local/lib/${MULTIARCH}:/usr/local/lib:${LD_LIBRARY_PATH}" >> "$GITHUB_ENV"
-
-      - name: Verify glib-compile-schemas uses new GLib
-        run: |
-          ldd /usr/local/bin/glib-compile-schemas | grep glib || true
-          /usr/local/bin/glib-compile-schemas --version || true
 
       - name: Create gsettings-desktop-schemas.pc if missing
         run: |
